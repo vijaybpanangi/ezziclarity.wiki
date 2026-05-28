@@ -2,7 +2,7 @@
 
 The site you see today is the product of roughly six months of evolution across multiple eras and two AI collaborators. This page is the integrated history.
 
-> **Update note (2026-05-28, revised twice).** This page was first rewritten after Vijay provided the early-December 2025 stand-in source code (which contradicted several claims from a ChatGPT collaboration log). It was then revised a second time when Vijay also provided the **late-December 2025 WordPress theme** files (the "Liquid Glass staging v4" iteration) — which filled in the missing middle of the timeline and corrected several more details, including the founder's full name, language list, and the speed of the B2C→B2B audience pivot.
+> **Update note (2026-05-28, revised thrice).** This page was rewritten three times on the same day as Vijay surfaced progressively more primary-source material — first the early-December 2025 stand-in code, then the Dec 28, 2025 WordPress theme PHP templates, and finally the Liquid Glass theme's CSS itself (which clarified that the design was **light-mode**, used **Apple system fonts (SF Pro)** effectively, and was at internal theme version **`1.3.0`** — with the theme's *text domain* `ezzi-clarity-liquid-glass-staging-v4` distinct from the `ezzi-clarity` text domain whose final `Version: 8.5.0` showed up in the legacy static stylesheet). Each pass corrected claims from the prior reconstruction.
 
 ## Sources and certainty
 
@@ -69,7 +69,18 @@ This is **not** the institutional consulting practice the site would soon become
 
 🟢 **Primary source.** All theme template files preserved at [`docs/archive/2025-12-28-wordpress-liquid-glass-staging-v4/`](https://github.com/vijaybpanangi/ezziclarity/tree/main/docs/archive/2025-12-28-wordpress-liquid-glass-staging-v4).
 
-By **December 28, 2025** — only ~3 weeks after the stand-in's launch — a custom WordPress theme called **Ezzi Clarity Liquid Glass** was already at staging **v4** (`functions.php` enqueues the stylesheet as `ezzi-clarity-liquid-glass-staging-v4-style`).
+By **December 28, 2025** — only ~3 weeks after the stand-in's launch — a custom WordPress theme called **Ezzi Clarity – Liquid Glass (Staging v4)** was already in production-staging. From the CSS header (lines 28-34 of `style.css`):
+
+```
+Theme Name: Ezzi Clarity – Liquid Glass (Staging v4)
+Theme URI: https://ezziclarity.ca/
+Author: Ezzi Clarity
+Description: Liquid Glass staging theme packaged for WordPress.com compatibility.
+Version: 1.3.0
+Text Domain: ezzi-clarity-liquid-glass-staging-v4
+```
+
+So the theme's actual `Version` was **`1.3.0`**. The "Staging v4" is a *branch/cycle label* in the theme name, not the version number. The text domain `ezzi-clarity-liquid-glass-staging-v4` is also different from the legacy `ezzi-clarity` text domain found in the eventual static `style.css` (which carried `Version: 8.5.0` until the May 2026 cleanup) — strong evidence that two text-domain identities existed in parallel or sequentially.
 
 This era reveals a **major pivot** that happened astonishingly fast:
 
@@ -87,21 +98,89 @@ Three service tiers — **Institutional Services**, **Student Services**, **Empl
 
 The Dec 28 homepage H1 is still `<h1>Less Noise. More Signal.</h1>`. The tagline-replacement to "Clear paths. Confident decisions." happened later than this WordPress era. ChatGPT's claim that the earlier tagline existed was correct; the timing of its replacement was further along the timeline than the log suggested.
 
-### Typography was Roboto, not Plus Jakarta Sans
+### Typography was effectively Apple system fonts (SF Pro), with Roboto as fallback
 
-The Dec 28 `header.php` enqueues Roboto:
+This is a subtle one that took the CSS itself to reveal. The Dec 28 `header.php` enqueues Roboto:
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 ```
 
-ChatGPT had listed Roboto as one of the typefaces "rejected before settling on Plus Jakarta Sans". Reality is **Roboto shipped in production** in this WordPress era, then was later replaced. Same correction we made for Inter on the earlier stand-in.
+And the top of `style.css` opens with a Roboto declaration:
 
-### "Liquid Glass" was real, not just a sketch
+```css
+body { font-family: "Roboto", system-ui, -apple-system, ...; }
+h1, h2, h3, h4, h5, h6 { font-family: "Roboto", ...; }
+```
 
-The theme handle `ezzi-clarity-liquid-glass-staging-v4-style` confirms that the "Liquid Glass" design direction ChatGPT described (translucency effects, dark accents, backdrop-blur usage) was an actual production-staging deployment, not just an exploration. It went through at least 4 staging iterations.
+But further down in the same stylesheet (in the `GLOBAL BACKGROUND & TYPE` section), there's an **overriding declaration**:
 
-The theme stylesheet itself isn't in the archive (only the PHP templates), but the markup expects a `.section-visual--feels` modifier, generous use of `card`/`card-with-tag` patterns, hero panels with image visuals, and the `.page-resources` body-class hook — all consistent with a sophisticated design system.
+```css
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+               "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+               "Helvetica Neue", Arial, sans-serif;
+}
+```
+
+Because CSS cascades and the later rule wins for same specificity, the **effective typography on Apple devices was SF Pro Text / SF Pro Display** — Apple's system fonts. Roboto only rendered as a fallback on non-Apple platforms (or when SF Pro wasn't available locally).
+
+This explains the "Apple keynote compositional influence" in the design — it wasn't just a visual cue; the typography was literally Apple's own system fonts.
+
+(Whether the Roboto-at-top declaration was an intentional fallback layer or a leftover from an earlier Roboto-first iteration that wasn't fully cleaned up isn't recorded. Either way, Apple's stack won the cascade.)
+
+### "Liquid Glass" was light-mode, not dark — and the design system is preserved
+
+🟢 The full stylesheet is now in the archive. The CSS confirms the Liquid Glass direction was **light-mode**, not dark-mode (ChatGPT's earlier framing of "dark accents" was incorrect). Specifically:
+
+- **Page background:** `radial-gradient(circle at top left, #e5f0ff 0, #f3f4f6 40%, #e5e7eb 100%)` — a soft bluish-white wash.
+- **Surface colors:** all semi-transparent whites — `rgba(255, 255, 255, 0.96)` to `rgba(248, 250, 252, 0.96)`.
+- **Backdrop blur** is the defining technique, applied to:
+  - The site header (`blur(20px)`)
+  - Every nav pill (`blur(14px)`)
+  - The hero card and hero visual (`blur(14-16px)`)
+  - All cards (`.card`, `.quote-card`, `.service-card`, `.contact-form`, `.timeline-item`, `.faq` — all `blur(18px)`)
+  - The CTA section inner panel (`blur(18px)`)
+- **Five section banners** in the CSS explicitly use "GLASS" naming: `HEADER + NAV — LIGHT GLASS`, `HERO — LIGHT LIQUID GLASS`, `CARDS — LIGHT LIQUID GLASS`, `CTA — LIGHT LIQUID GLASS`, `IMAGE SYSTEM — LIGHT GLASS`.
+
+**Color palette: royal blue on light**
+
+| Token | Hex | Role |
+|---|---|---|
+| `--accent` | `#2563eb` | Primary blue accent |
+| `--accent-strong` | `#1d4ed8` | Eyebrow / kicker text |
+| `--accent-soft` | `#dbeafe` | Focus outlines, soft backgrounds |
+| `--bg-page` | `#f3f4f6` | Page base |
+| `--bg-surface` | `#ffffff` | Card surfaces |
+| Heading color | `#020617` | Near-true-black for h1-h4 |
+
+This is a **third distinct palette** in the project's history — neither the early-Dec sky→indigo gradient, nor the current Sky+Peach+Cream.
+
+**The "glass meniscus" detail**
+
+Every card has a `::before` pseudo-element with `background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), transparent 40%)` — creating a subtle white-to-transparent highlight along the top edge that mimics how light reflects off the top of a piece of glass. Combined with backdrop-blur and rounded corners, the result is unmistakably glass-like.
+
+**Hover micro-animations everywhere**
+
+Cards lift `translateY(-4px)`, nav pills `-1px`, buttons get `filter: brightness(1.03)`, images get `transform: translateY(-2px) scale(1.01)` plus `filter: saturate(1.06) contrast(1.05)`. The design rewarded mouse interaction with subtle physical response.
+
+**Container width: 1120px** — wider than the early-Dec stand-in (980px) and noticeably wider than the current ezziclarity production. Liquid Glass took advantage of laptop/desktop viewports.
+
+**Iterative polish documented in CSS comments**
+
+The last ~80 lines of the stylesheet have explicit fix-comments:
+
+```css
+/* Home page: "What Working With Us Feels Like" image should NOT look cropped. */
+/* Resources page: reduce the "squished" feel ... */
+/* CONTACT PAGE POLISH (v3) */
+```
+
+Real iteration. The polish work was documented in code, not just in commit messages.
 
 ### Founder credentials elevated to the header
 
@@ -147,20 +226,30 @@ The current static site doesn't surface phone numbers or the booking link. This 
 
 ---
 
-## Q1–Q2 2026 (≈) — Further WordPress iteration, from "Liquid Glass v4" to `Version: 8.5.0`
+## Q1–Q2 2026 (≈) — From "Liquid Glass v1.3.0" to the `ezzi-clarity` v8.5.0 line
 
-≈ **Approximate.** The Dec 28 staging-v4 theme continued to iterate over the next several months, eventually reaching the `Version: 8.5.0` recorded in the legacy theme metadata that survived (until cleanup) in the current `style.css`. The transitions during this stretch — based on diffs between Dec 28 and the current state — must have included:
+≈ **Approximate.** Between Dec 28, 2025 and the static conversion in Q2 2026, the project went through substantial change. Some of it can be inferred from the diffs between Dec 28 and the current state; the rest is reconstructed from the ChatGPT collaboration log.
 
-- **Typography swap** from Roboto → Plus Jakarta Sans.
-- **Palette pivot** from the "Liquid Glass" direction to the warmer Sky / Peach / Cream tokens. The dark-mode-friendly translucency effects were retired in favor of a single warm-light palette.
+**The text-domain transition.** The Dec 28 `style.css` has text domain `ezzi-clarity-liquid-glass-staging-v4` at version `1.3.0`. The eventual static site's `style.css` (until the May 2026 cleanup) carried `Theme Name: Ezzi Clarity`, text domain `ezzi-clarity`, `Version: 8.5.0`. These are **two distinct text-domain identities**. Possibilities:
+
+1. The Liquid Glass staging theme was retired entirely; an older `ezzi-clarity` theme line continued in parallel and reached v8.5.0 — eventually that's what got statically converted.
+2. The Liquid Glass theme was renamed and re-versioned to take over the `ezzi-clarity` text-domain identity, with version numbers reset / restarted to track a different scheme.
+3. Multiple staging themes (`staging-v5`, `staging-v6`, etc.) existed and were tried, with the final production landing on a non-staging `ezzi-clarity` theme that synthesized lessons from the staging experiments.
+
+The codebase doesn't preserve enough evidence to choose between these.
+
+**Visible changes between Dec 28 and the static conversion:**
+
+- **Typography swap** from SF Pro / Roboto → Plus Jakarta Sans. The Apple-system-fonts effective typography of the Liquid Glass theme gave way to Plus Jakarta Sans across all viewports.
+- **Palette pivot** from the Liquid Glass blue-on-light (`#2563eb` accent on bluish whites, with backdrop-blur) → the warmer Sky + Peach + Cream tokens (no backdrop-blur, no glass meniscus, no translucent radial gradients). A fundamentally different design language.
 - **Tagline replacement** from *"Less Noise. More Signal."* → *"Clear paths. Confident decisions."*
-- **Trilingual expansion** — French and Arabic added, with French translated URL slugs (`/fr/a-propos/`, `/fr/ressources/`) and Arabic with RTL handling (`<html dir="rtl">` + `dir="ltr"` override on the language switcher).
-- **Founder credit relocated** from the persistent header into the About page.
-- **About page portrait removed** — the `arva-portrait.png` reference (and a duplicate `founder-arva.png`) became orphan assets in `assets/images/`.
-- **Phone numbers and booking link removed** from the visible Contact page (no longer surfaced on the current static site).
-- **Theme version progression** from `staging-v4` to final `Version: 8.5.0` — implying many subsequent iterations.
+- **Trilingual expansion** — French (translated URL slugs `/fr/a-propos/`, `/fr/ressources/`) and Arabic (RTL layout with LTR override on the language switcher) added.
+- **Founder credit relocated** from the persistent header into the About page only.
+- **About page portrait removed** — the `arva-portrait.png` reference removed; the file (and a duplicate `founder-arva.png`) became orphan assets in `assets/images/`.
+- **Phone numbers and booking link removed** from the visible Contact page (mobile +1 647 505-9487, office +1 226 336-8100, and the Titan Email booking link — all gone from the current static site).
+- **Container width reduction** — from 1120px (Liquid Glass) to a narrower current value.
 
-Why this much change? The "Liquid Glass" direction was visually striking but, per the ChatGPT collaboration log, was eventually judged "too tech-centric, too visually heavy, reduced warmth and trust, weakened readability." The pivot to the current Sky/Peach/Cream palette and Plus Jakarta Sans typography is part of a deliberate move toward "warmer, more grounded, more advisor-like" — and the trilingual expansion reflects an expansion of who the site can reach.
+**Why this much change?** The "Liquid Glass" design language was technically impressive but, per the ChatGPT collaboration log, was eventually judged *"too tech-centric, too visually heavy"*. The CSS comments themselves call out late polish work fixing perception issues (cards looking cropped, illustrations feeling squished). The eventual pivot to the warmer Sky/Peach/Cream palette and Plus Jakarta Sans typography aligns with a deliberate move from "futuristic glass" toward "warm, grounded, advisor-like." And the trilingual expansion reflects an expansion of who the site is meant to reach.
 
 ---
 
@@ -210,7 +299,7 @@ Documented in full at [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclar
 
 ### "Liquid Glass" visual treatment
 
-🟢 The most fully developed design direction that was eventually retired. Real production-staging theme (`ezzi-clarity-liquid-glass-staging-v4-style`). Translucency, backdrop-blur, dark accents. Visually striking but ultimately judged too tech-centric / cold for the practice's intended emotional register.
+🟢 The most fully developed design direction that was eventually retired. Real production-staging theme (text domain `ezzi-clarity-liquid-glass-staging-v4`, version `1.3.0`). Light-mode glass-morphism with backdrop-blur, semi-transparent radial gradients, royal-blue accents, and Apple system fonts. Visually striking but ultimately judged too tech-centric / cold for the practice's intended emotional register. Full stylesheet preserved in the [Dec 28 archive](https://github.com/vijaybpanangi/ezziclarity/tree/main/docs/archive/2025-12-28-wordpress-liquid-glass-staging-v4).
 
 ### Blog system
 
@@ -249,14 +338,14 @@ The deployment workflow is **`local edits → git commit → GitHub push → Clo
 ## Sources and methodology
 
 - **🟢 Primary source (early-Dec 2025 stand-in):** Vijay preserved the actual production source files from the December 2025 site and provided them on 2026-05-28. Archived under [`docs/archive/2025-12-static-standin/`](https://github.com/vijaybpanangi/ezziclarity/tree/main/docs/archive/2025-12-static-standin) in the main repo.
-- **🟢 Primary source (Dec 28, 2025 WordPress "Liquid Glass" theme):** Vijay also preserved and provided (2026-05-28) the PHP template files for the WordPress.com-hosted theme as of Dec 28, 2025. Archived under [`docs/archive/2025-12-28-wordpress-liquid-glass-staging-v4/`](https://github.com/vijaybpanangi/ezziclarity/tree/main/docs/archive/2025-12-28-wordpress-liquid-glass-staging-v4).
+- **🟢 Primary source (Dec 28, 2025 WordPress "Liquid Glass" theme):** Vijay also preserved and provided (2026-05-28) the PHP template files AND the full theme stylesheet (~870 lines of CSS) for the WordPress.com-hosted theme as of Dec 28, 2025. Archived under [`docs/archive/2025-12-28-wordpress-liquid-glass-staging-v4/`](https://github.com/vijaybpanangi/ezziclarity/tree/main/docs/archive/2025-12-28-wordpress-liquid-glass-staging-v4). The CSS confirmed the theme's actual `Version: 1.3.0`, the light-mode (not dark) glass design language, the effective Apple system font typography (Roboto loaded but overridden by SF Pro in the cascade), and the distinct text-domain `ezzi-clarity-liquid-glass-staging-v4`.
 - **≈ ChatGPT collaboration log:** Vijay provided (2026-05-28) a long-form chronological reconstruction from ChatGPT. ChatGPT explicitly flagged most of its narrative as approximate; subsequent primary-source verification confirmed some claims and corrected others. Specific corrections this revision documented:
   - The B2C→B2B audience pivot happened in **~3 weeks** (between early-Dec and Dec 28), not as a long evolution.
-  - **Roboto and Inter both shipped in production** (not just rejected) before Plus Jakarta Sans landed.
-  - **"Liquid Glass" was a real staging theme** at v4 by Dec 28, not just an experimental sketch.
+  - **Inter, Roboto, and effectively Apple system fonts (SF Pro)** all shipped in production at different points before Plus Jakarta Sans landed. ChatGPT had listed Inter and Roboto as "rejected"; reality is more nuanced.
+  - **"Liquid Glass" was a real staging theme** at version 1.3.0 (text domain `ezzi-clarity-liquid-glass-staging-v4`) by Dec 28, with a full sophisticated CSS design system (backdrop-blur, glass meniscus highlights, hover micro-animations, light-mode royal-blue palette). Not just an experimental sketch.
   - Arva's languages are **English, Arabic, Hindi, Urdu, Gujarati** — five fluent languages. ChatGPT's claim of "intermediate French" was confabulation; Urdu was missed.
   - **Arva's full name is Arva Yusuf Ezzi**; the middle name was previously absent from history.
   - **Phone numbers** (mobile +1 647 505-9487, office +1 226 336-8100) and a **Titan Email booking link** were visible in Dec 28 production but are not surfaced on the current site.
 - **✅ Codebase verification:** the current `style.css`, HTML files, DNS records, and git history were inspected to confirm or refute specific claims.
 
-If you have additional context that should be preserved here — old screenshots, intermediate theme stylesheets (especially the `style.css` for the Liquid Glass staging theme, which would be a major historical artifact), brand-brief documents, anything that fills in the approximate sections — drop them into a Pull Request against the Wiki, or open an issue on the main repo.
+If you have additional context that should be preserved here — old screenshots of the Liquid Glass theme in production, intermediate theme stylesheets between v1.3.0 (Dec 28) and the final v8.5.0, brand-brief documents, anything that fills in the approximate sections — drop them into a Pull Request against the Wiki, or open an issue on the main repo.
