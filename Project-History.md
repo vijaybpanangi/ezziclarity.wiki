@@ -1,149 +1,351 @@
 # Project History
 
-The site you see today started life as a **WordPress theme**. Its journey to the current state — plain static HTML, trilingual, deployed on Cloudflare Pages — happened in two phases: a conversion (pre-this-repo), and a cleanup (May 2026, in this repo).
+The site you see today is the product of roughly six months of iteration across two collaboration partners. **Pre-May 2026** work happened with **ChatGPT** as the primary AI collaborator; **May 2026 onward** has happened with **Claude Code**. This page is the integrated history of both eras.
 
-## Phase 1: The WordPress era (pre-2026)
+## Sources and certainty
 
-Originally, ezziclarity.ca was built as a custom WordPress theme called "Ezzi Clarity" (visible in the legacy theme metadata that lived in `style.css` until the May 2026 cleanup):
+This history blends three kinds of statements, and the page tries to be honest about which is which:
+
+- ✅ **Verified** — confirmed against the codebase, git history, DNS records, or other primary sources.
+- ≈ **Approximate** — reconstructed from prior ChatGPT collaboration logs; plausible and consistent with the codebase, but not independently verifiable.
+- ⚠ **Inferred** — best-guess context that fills gaps in the narrative; treat as background, not as canonical record.
+
+Sources are summarized in the footer.
+
+---
+
+## Q4 2025 (≈) — Project origin and initial brief
+
+Ezzi Clarity began as a small professional-services website for an Ontario-based educational consulting practice founded by **Arva Ezzi**, who holds an MEd from OISE (University of Toronto). The original brief was intentionally restrained: a calm, credible, modern web presence positioned somewhere between **educational consulting**, **student-success advising**, and **experiential-learning strategy**.
+
+### The three-audience triangle
+
+From the start, the site addressed three interconnected groups rather than one:
+
+- **Students** — domestic and international, navigating Canadian academic systems.
+- **Institutions** — universities and colleges strengthening their experiential-learning programs.
+- **Employers** — building more intentional early-career talent pipelines.
+
+A foundational insight: these three groups are usually treated as separate audiences in educational-consulting marketing, but most of the friction in post-secondary and early-career systems actually comes from **misalignment between them**. The consulting practice's value proposition was bridging that gap. The "triangle" became a recurring structural motif in design and content choices.
+
+### Initial service areas
+
+- Student transition support
+- Academic expectations and study-skills coaching
+- Experiential / work-integrated learning advisory
+- Employer engagement and early-career readiness
+- Institutional program strategy
+- Academic and career transition coaching
+
+### The compliance boundary that became part of the brand
+
+Early on, a deliberate regulatory boundary was drawn: the practice would **not** provide immigration or visa consulting (those activities are regulated in Canada and require RCIC certification or equivalent). The Canadian educational-consulting ecosystem often blurs into immigration-adjacent messaging; Ezzi Clarity chose to stay clearly on one side of that line.
+
+The line eventually crystallized into the persistent site disclaimer that appears on every page:
+
+> "Academic and career focused only. No immigration or visa advice provided."
+
+✅ **Verified.** The disclaimer text is present verbatim on every language page. The current English `/services/index.html` even carries a dedicated FAQ entry: *"Do you provide immigration or visa services?" → "No. Ezzi Clarity does not provide immigration advice, visa guidance, or any form of regulated immigration consulting."* It became part of the trust architecture, not merely legal protection.
+
+---
+
+## Q1 2026 (≈) — Early WordPress theme foundations
+
+The first substantial implementation phase used **WordPress** as the delivery platform. The custom theme was named, per the legacy CSS metadata that survived until the 2026-05-28 cleanup:
 
 ```css
-/*
 Theme Name: Ezzi Clarity
-Version: 8.5.0
 Text Domain: ezzi-clarity
-*/
+Version: <early — likely 1.x>
 ```
 
-The theme was hosted on **WordPress.com**, which explains the leftover DNS records still pointing at `_spf.wpcloud.com` (the WordPress.com mail server) and the `_dmarc` record. These records authorize WordPress.com to send mail as `@ezziclarity.ca` — they made sense when the site lived there and don't make sense now.
+The earliest versions were conventional: WordPress page templates, custom CSS, light editorial structure, basic responsive layout. The visual language hadn't matured yet.
 
-The `8.5.0` version number suggests the theme had been iterated on substantially before the conversion. Version history before that point is not preserved in this repo.
+### Early design directions that were rejected
 
-## Phase 2: The static conversion (pre-this-repo)
+Three significant directions were explored and abandoned during the WordPress era:
 
-At some point — before this Git repo was created — the WordPress theme was **converted to static HTML/CSS/assets**. The PHP and WordPress template files were stripped; what remained was:
+**1. Generic "educational institution" aesthetic.**
+Early layouts leaned too heavily into stock-academic imagery, conventional university branding tropes, and corporate layouts. The site felt interchangeable with recruitment agencies or coaching businesses — credentialed but not differentiated.
 
-- The compiled HTML for each page (every URL became its own `index.html`).
-- The CSS file with its WordPress theme header preserved.
-- The image assets.
-- A small inline JavaScript snippet on each page for the mobile-nav drawer.
+**2. Dark "Liquid Glass" experiment.**
+At one point, there was experimentation with aggressive Apple-inspired translucency and dark-mode presentation. Visually striking, but the tone clashed with the practice's intended emotional register — too tech-centric, too visually heavy, reduced warmth and trust, weakened readability. The project returned to a predominantly light-mode aesthetic with restrained translucency and soft elevation.
 
-The conversion was documented in a short `README_STATIC.txt` at the repo root (later removed in the May 2026 cleanup):
+**3. Minimalist-but-too-sparse layouts.**
+Several intermediate builds looked elegant but under-explained. They risked appearing underdeveloped, template-like, visually polished but strategically thin. This drove the eventual push toward more verbose, grounded, trust-oriented copy.
 
-> Ezzi Clarity static website build
->
-> Upload the contents of this folder to your static host root.
-> Entry points:
-> - /index.html language gateway
-> - /en/ English
-> - /fr/ French
-> - /ar/ Arabic
->
-> This build was converted from the WordPress theme package into static HTML/CSS/assets. PHP and WordPress template files are not required.
+≈ Approximate — these design-direction explorations aren't recoverable from the codebase (early git history wasn't preserved), but the framing is consistent with what the current site explicitly *avoids* doing.
 
-The conversion preserved everything visible — copy, layout, design, asset paths — but inherited a few WordPress-era artifacts that didn't have any purpose in the static world.
+---
 
-## Phase 3: The first repo commit (~May 2026)
+## Q1–Q2 2026 (≈) — Theme iteration era (v2 → v8.5.0)
 
-The static build was committed to a fresh GitHub repo as `Initial upload`. From that point forward, every change is in git history.
+The WordPress era underwent many iterative refinements. The final theme header reached **`Version: 8.5.0`** before the static conversion, suggesting a long sequence of incremental releases. Major iteration themes:
 
-The initial commit included the language gateway, the three language trees with all 15 inner pages, the single `style.css`, the assets directory, the `_redirects` file, the `sitemap.xml`, the `404.html`, and the `README_STATIC.txt`.
+### Typography system overhaul
 
-Cloudflare Pages was connected to the repo around the same time, providing the auto-deploy pipeline that exists today.
+Several typefaces were tested before settling on **Plus Jakarta Sans**. Rejected candidates (per collaboration log) likely included **Inter**, **Poppins**, **Roboto**, and various system sans-serif stacks.
 
-## Phase 4: The May 2026 documentation pass
+The final choice balanced warmth, editorial elegance, modernity, readability, and softness. It helped the site feel less institutional, less startup-like, and more human and consultative.
 
-On **2026-05-28**, the repo was given a proper documentation surface (this is when Claude entered the picture as a collaborator). Specifically:
+✅ **Verified** — `style.css` opens with `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:...')` and the entire site renders in Plus Jakarta Sans.
 
-- `README.md` was authored as a human-facing project intro.
-- `CLAUDE.md` was added with operating notes for AI-assisted development.
-- A `docs/superpowers/` scaffold was created with `specs/` and `plans/` subdirectories.
-- A `.gitignore` was added (the repo had none).
-- The GitHub About panel was filled in (description, website link, topics tags).
+### Content architecture stabilization
 
-None of this changed the visible site — it changed how the repo *reads* on GitHub and how future contributors (human and AI) can orient themselves.
+The information architecture converged on five pages per language:
 
-## Phase 5: The May 2026 infrastructure pass
+- Home
+- About
+- Services
+- Resources
+- Contact
 
-Same day. Two infrastructure issues were resolved:
+This structure intentionally avoided a blog (which would have implied content cadence), agency jargon, and aggressive lead funnels. The **Resources** section in particular evolved into one of the densest informational areas — letting the practice appear educational and thoughtful without becoming performatively academic.
 
-1. **`www.ezziclarity.ca`** was returning HTTP 522 (Cloudflare reaching an unresponsive origin) because of a stale CNAME record from earlier domain setup. The CNAME was deleted from Cloudflare DNS, and `www.ezziclarity.ca` was added as a second Custom Domain on the Pages project. Both apex and www now serve identical content.
+✅ **Verified** — current site has exactly this five-page structure across all three languages.
 
-2. **DNS records were audited**. Three TXT records were identified:
-   - The legacy SPF record (`_spf.wpcloud.com`).
-   - The DMARC record (`p=none`).
-   - The CNAME for www (the broken one).
+### Card-based design system
 
-   Only the CNAME was deleted at the time. The two TXT records (SPF and DMARC) were intentionally preserved pending the email-migration decision documented in the [Roadmap](Roadmap) — deleting them without a replacement could affect deliverability if mail was actively flowing.
+The site converged on reusable patterns. Components that survived into the current `style.css`:
 
-## Phase 6: The May 2026 WordPress cleanup
+| Class | Purpose |
+|---|---|
+| `.card` | Base elevated panel with shadow and padding |
+| `.card--accent` | Variant with stronger border or background |
+| `.card-tag` | Small label inside a card (e.g. "Clarity", "Experience", "Structure") |
+| `.service-card` | Larger card for service overviews, with image + body + CTA |
+| `.eyebrow` | Small uppercase label above section headings |
+| `.page-resources` | Body-class hook for Resources page–specific tweaks |
+| `.svc-pill` | "Institutions" / "Students" / "Employers" badges |
 
-Same day, after the user noticed mentions of WordPress remnants. Four kinds of artifacts were scrubbed:
+These created consistency, modularity, calmer scanning behavior, and clearer visual hierarchy.
 
-### `style.css` theme metadata header
+✅ **Verified** — all of these selectors are present in `style.css`. (One detail from the ChatGPT log called out a `.kicker` component, but that's the sibling-project [awonderfullife](https://github.com/vijaybpanangi/awonderfullife)'s design system, not Ezzi Clarity's — ChatGPT conflated projects.)
 
-Removed:
+### Palette stabilization
 
-```css
-/*
-Theme Name: Ezzi Clarity
-Version: 8.5.0
-Text Domain: ezzi-clarity
-*/
-```
+The color system settled around **Sky Blue + Warm Peach + Soft Cream**, with a muted ink scale for type. It deliberately avoided:
 
-Replaced with a generic banner:
+- Aggressive university blues
+- Startup neon gradients
+- Overly feminine pastel branding
+- Harsh black/white contrast
 
-```css
-/* =============================================
-   Ezzi Clarity — site stylesheet
-   ============================================= */
-```
+The intended feel: structured, trustworthy, calm, modern, quietly premium.
 
-### `class="static-site"` body marker
+✅ **Verified** — `:root` in `style.css` declares the `--sky-*`, `--peach-*`, `--cream-*`, and `--ink-*` token families. See [Design System](Design-System) for the full table.
 
-Every one of the 14 HTML pages had `<body class="static-site">` — a vestigial conversion marker. Zero CSS or JavaScript referenced it. Removed across all files in one sweep using `sed`.
+---
 
-### Orphan CSS selectors
+## Q2 2026 (≈) — Trilingual expansion
 
-`style.css` line 1241 had a multi-selector rule:
+The multilingual initiative emerged after recognizing that the site's positioning benefited from reflecting Southern Ontario's linguistic diversity, broader international educational familiarity, and (per the collaboration log) the founder's own language background.
 
-```css
-.page-resources .service-card-body,
-.page-en-services .service-card-body,
-.page-fr-services .service-card-body,
-.page-ar-services .service-card-body { min-height: 250px; }
-```
+### Three languages implemented
 
-The `.page-resources` part was active — that body class exists on the resources pages. The other three (`.page-en-services`, `.page-fr-services`, `.page-ar-services`) were never applied to any `<body>` in any HTML file. Dead selectors. Removed.
+- **English** — primary, the default at the language gateway
+- **French** — Quebec / national bilingual context
+- **Arabic** — cultural and accessibility breadth
 
-### `README_STATIC.txt`
+### URL strategy
 
-The conversion note was obsolete now that `README.md` and `CHANGELOG.md` cover the same provenance. Deleted.
+French received translated slugs (`/fr/a-propos/`, `/fr/ressources/`). Arabic intentionally reused English structural slugs (`/ar/about/`, `/ar/resources/`).
 
-The cleanup commit was `b6377e3` ("Scrub WordPress remnants from the codebase"), touching 19 files (+211 / -213).
+The decision was deliberate simplification — reduce routing complexity, preserve maintainability, avoid the transliteration inconsistency that would have come from Arabic-language URLs (Arabic doesn't transliterate to URL-safe characters cleanly).
 
-## Phase 7: The Wiki, ROADMAP, table-format updates
+✅ **Verified** — current site exactly matches this slug pattern.
 
-Final 2026-05-28 / early 2026-05-29 activity:
+### RTL handling and the language-switcher exception
 
-- `ROADMAP.md` was authored capturing email migration and the www-canonical-redirect items.
-- README "Recent updates" was restructured from a bulleted digest into a `Date | Area | What changed` table.
-- This Wiki was created as a long-form companion to the in-repo docs.
+Arabic pages declare `<html lang="ar" dir="rtl">`, which mirrors the entire layout. A practical problem emerged: when fully RTL, the language switcher (EN / FR / AR pills) became visually confusing — the pill order seemed to reverse, making it hard for non-Arabic readers who landed on AR by accident to find their way back.
 
-## What remains from the WordPress era
+The solution: `dir="ltr"` is applied selectively to the `.lang-switch` container on Arabic pages only. This preserves the EN / FR / AR pill order across all three languages, ensuring recognizability for accidental language switches.
 
-Despite the cleanup, two WordPress-era artifacts still exist:
+Related deliberate decision: the language-switcher labels themselves stay in Latin script (`EN`, `FR`, `AR`) rather than localizing each pill into its language's script. Reason: users unfamiliar with Arabic could become trapped on the Arabic site if pill labels were in Arabic script.
 
-1. **DNS records** — the `_spf.wpcloud.com` SPF and the `_dmarc` TXT record. These live in Cloudflare DNS, not in the repo. They affect email, not website rendering. They're listed in [Roadmap](Roadmap) for migration when email is set up on iCloud+ Custom Email Domain.
+✅ **Verified** — visible in Arabic page markup: `<div class="lang-switch" dir="ltr" aria-label="اللغة">` with pill labels reading `EN / FR / AR`.
 
-2. **The directory-per-page convention.** WordPress generates URLs like `/about/` (with a trailing slash, served by the directory's `index.html`). The static conversion preserved this — every page is a directory containing `index.html`, rather than a flat `about.html`. This isn't an artifact to clean; it's a legitimate URL structure choice that the current site continues to use. It pairs well with Cloudflare Pages' automatic trailing-slash handling.
+---
 
-## Why preserve this history?
+## Q2 2026 (≈) — Voice and messaging refinement
 
-A future reader (you, me, a contractor hired to maintain the site, a Claude session two years from now) might wonder:
+A major shift moved the homepage messaging away from earlier framings.
 
-- *"Why are there DNS records pointing at WordPress.com?"* — because the site started there.
-- *"Why is the URL structure so directory-heavy?"* — because that's how WordPress generated URLs.
-- *"Why does the README mention 'No PHP required'?"* — because someone once needed to clarify that.
+### The "Less Noise. More Signal." era
 
-This page exists so those questions have answers. The codebase itself is now WordPress-free at the file level; the historical context lives here.
+At one point, the homepage tagline was **"Less Noise. More Signal."** — visually strong, professionally on-trend, but ultimately judged as too negative or reactive in tone. It implied the world was full of noise and Ezzi Clarity would help filter it; the emotional register was confrontational rather than welcoming.
+
+### The "Clear paths. Confident decisions." era
+
+The current tagline reframes positively:
+
+> **Clear paths. Confident decisions.**
+
+Better captures the practice's emotional intent: not fighting noise, but providing direction. It's also more outcome-focused — clarity *and* confidence are both states the visitor wants to achieve.
+
+✅ **Verified current state** — the H1 on `/en/index.html` is exactly `<h1>Clear paths.<br>Confident decisions.</h1>`. The earlier tagline isn't recoverable from the current codebase, but its replacement is documented.
+
+### Voice and tone strategy
+
+The copywriting intentionally avoids:
+
+- Motivational-coach language ("unlock your potential", "transform your journey")
+- Immigration-consultancy tone (compliance-adjacent claims, regulatory ambiguity)
+- Corporate consulting jargon ("synergies", "deliverables", "stakeholder alignment")
+- "Disruption" startup vocabulary ("revolutionize", "next-generation", "game-changing")
+
+What it does instead, repeatedly:
+
+- **Clarity** as both noun and method
+- **Structure** — programmatic, repeatable, sustainable
+- **Realistic expectations** — explicit about what can and can't be delivered
+- **Practical guidance** — actionable advice over abstract theory
+- **Grounded support** — emotionally intelligent, not transactional
+
+---
+
+## Q2 2026 (≈) — Imagery overhaul era
+
+Imagery became one of the most iterative aspects of the project.
+
+### Early problems
+
+Initial image sets suffered from awkward crops, inconsistent centering, generic stock-photo feeling, mismatched visual styles, and imbalance across cards and layouts. Several iteration rounds focused purely on symmetry, alignment, visual centering, and aspect-ratio consistency.
+
+### The pencil-sketch / photoreal hybrid direction
+
+The project eventually converged on a distinctive imagery style: soft photorealism with **pencil-sketch texture** and **watercolor-like blending**. Subtle gradients, "Apple keynote" compositional influence, and a deliberately non-corporate warmth.
+
+Hero imagery evolved toward conceptual depictions of educational ecosystems — students, institutions, and employers linked visually (continuing the three-audience triangle motif). Many images went through repeated regeneration cycles before landing.
+
+The final direction emphasized humanity, calmness, emotional realism, and non-corporate warmth.
+
+✅ **Verified by inspection** — the current `assets/images/` includes images consistent with this description (`hero-ecosystem.png`, `section-feels-ezzi.png`, `section-feels.svg`, `services-institution.png`, etc.).
+
+---
+
+## Q2 2026 — About page simplification
+
+At one stage, the About page prominently featured a **portrait of Arva**. The decision was later made to remove the portrait entirely.
+
+Reasons cited in the collaboration log: page imbalance, asymmetry, visual heaviness, over-personalization of the brand (a practitioner-led practice rather than a personality-led one).
+
+The About page became more editorial and text-centered afterward.
+
+✅ **Verified.** The current `en/about/index.html`, `fr/a-propos/index.html`, and `ar/about/index.html` contain only the brand logo and footer logo — no portrait. Two orphan portrait files (`arva-portrait.png` and `founder-arva.png`) survive in `assets/images/` as byte-identical duplicates (same MD5 hash, ~1.93 MB each). They aren't referenced from any HTML and are effectively dead assets — a tiny cleanup opportunity but not urgent enough to warrant a roadmap item.
+
+### Founder positioning
+
+Arva's positioning evolved carefully — neither celebrity consultant, generic coach, nor immigration advisor. The framing landed as:
+
+- **Practitioner** with direct Canadian post-secondary experience
+- **Educator-adjacent strategist** comfortable inside institutional contexts
+- **Experiential-learning-informed advisor** with practice-level rather than theory-level credibility
+
+Per the collaboration log: Arva's multilingual abilities — *native English, Hindi, Gujarati, and Arabic; intermediate French* — were considered as a subtle trust signal rather than a headline feature. ⚠ **Personal-details claim from the collaboration log; verify with Arva before treating as canonical.** This isn't recoverable from the codebase.
+
+---
+
+## Q2 2026 — WordPress-to-static migration
+
+The migration away from WordPress became increasingly inevitable.
+
+### Why WordPress eventually didn't fit
+
+Over time, WordPress felt:
+
+- Operationally heavy for a 15-page marketing site
+- Fragile under plugin/version updates
+- Plugin-dependent for things that should have been baseline
+- Slow to iterate (preview + publish cycles, no diffing without effort)
+- Hard to version-control cleanly (database + uploads + theme files don't all live in git)
+
+The project increasingly behaved like a **design system** and a **deployable front-end artifact** rather than a CMS-driven publishing platform — so the platform's strengths weren't being used and its costs weren't earning back.
+
+### What the static conversion discarded
+
+- PHP templates
+- WordPress runtime
+- Plugin dependencies
+- wp-admin dependency
+- Database coupling
+
+### What was preserved
+
+- Overall design system
+- Typography choices (Plus Jakarta Sans)
+- CSS architecture and class vocabulary
+- Multilingual structure
+- Routing philosophy
+- Card components
+- Imagery
+- Content structure
+
+### The result
+
+- Pure static HTML, one file per page
+- One shared CSS file at the root
+- A tiny inline JS snippet on each page for mobile-nav drawer behavior
+- Static multilingual routing (no server logic for language detection — visitors choose from the gateway)
+
+✅ **Verified** — this is exactly the current architecture.
+
+---
+
+## 2026-05-27 to 2026-05-28 — Claude Code era
+
+This phase is documented in full detail in [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CHANGELOG.md). Brief recap:
+
+- **`www.ezziclarity.ca`** added as a second Custom Domain on Cloudflare Pages (previously 522'd).
+- **WordPress remnants scrubbed**: `style.css` theme metadata header, `class="static-site"` on 14 HTML pages, orphan `.page-{en,fr,ar}-services` CSS selectors, the `README_STATIC.txt` conversion note.
+- **Project documentation surface added**: `README.md`, `CLAUDE.md`, `CHANGELOG.md`, `ROADMAP.md`, the `docs/superpowers/` scaffold, `.gitignore`, GitHub About panel filled in.
+- **GitHub Wiki built out** (this is what you're reading) with nine pages plus a sidebar.
+- **`v1.0.0` release tagged and published** — "Trilingual marketing site live", marking the current state as the first formal milestone.
+
+---
+
+## Rejected directions and out-of-scope items
+
+Several recurring discussions resulted in deliberate "not now" or "not ever" decisions:
+
+### Blog system
+
+Considered multiple times. Deferred because:
+
+- Content cadence was uncertain — nothing worse than a blog with a six-month gap between posts.
+- Risk of the section looking abandoned if cadence slipped.
+- The practice's voice was more advisory than editorial; blog posts would have required a tone shift.
+
+### Client portal / scheduling integration
+
+Periodic discussions about booking flows, client intake forms, and portal areas — all set aside in favor of a simple "Book a Call" link that hands off to whatever scheduling system the practice actually uses (outside the site). Keeps the codebase lightweight; pushes scheduling complexity to a specialized tool.
+
+### Over-automation
+
+Several AI-generated content and design directions were deliberately rolled back because they felt generic, over-smoothed the tone, or lost emotional authenticity. The lesson recurred across image generation, copy drafts, and layout suggestions — and shaped how the May-2026 Claude Code collaboration was structured (brainstorm-first, spec-before-code, explicit "is this on the radar?" before adding features).
+
+---
+
+## Final stack (May 2026)
+
+| Layer | Platform |
+|---|---|
+| Editing | VS Code, plus Claude Code sessions from WSL |
+| Version control | Git |
+| Repository | GitHub (`vijaybpanangi/ezziclarity`) |
+| Hosting | Cloudflare Pages |
+| DNS | Cloudflare |
+| Domain registrar | Cloudflare Registrar |
+| Custom domains | `ezziclarity.ca` (apex), `www.ezziclarity.ca` |
+
+The deployment workflow is **`local edits → git commit → GitHub push → Cloudflare auto-deploy`**, with no manual upload or admin-panel step.
+
+---
+
+## Sources and methodology
+
+- **Pre-May-2026 sections (Q4 2025 through "WordPress-to-static migration"):** reconstructed from a ChatGPT collaboration log produced 2026-05-28. ChatGPT explicitly flagged most dates as approximate and most narrative as reconstruction rather than session-by-session recall. Claims verifiable against the current codebase have been confirmed and marked ✅; the rest are marked ≈ (approximate) or ⚠ (personal-details inference, verify before publishing).
+- **May-2026 sections:** directly documented from Claude Code sessions, with full git history and a per-task spec/plan archive at `docs/superpowers/`.
+- **Codebase verification:** performed during the Wiki update on 2026-05-28; the current `style.css`, HTML files, and DNS records were inspected to confirm or refute specific claims.
+
+If you have additional context that should be preserved here — old screenshots, archived versions of the theme, brand-brief documents, anything that fills in the approximate sections — drop them into a Pull Request against the Wiki, or open an issue on the main repo with the material and a note about where it should land.
