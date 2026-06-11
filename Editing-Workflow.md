@@ -30,7 +30,7 @@ Say you want to add `/en/case-studies/`. The recipe:
 
 ### Step 1 — Create the file
 
-Create `en/case-studies/index.html`. Easiest method: copy an existing inner page (e.g., `en/services/index.html`) and modify.
+Create `en/case-studies/index.html`. Easiest method: copy an existing inner page (e.g., `en/consulting/index.html`) and modify.
 
 ### Step 2 — Fix the relative paths
 
@@ -48,7 +48,8 @@ Every existing page in `/en/` has a `.main-nav` and a `.mobile-nav-links` block.
 
 - `en/index.html`
 - `en/about/index.html`
-- `en/services/index.html`
+- `en/consulting/index.html`
+- `en/books/index.html`
 - `en/resources/index.html`
 - `en/contact/index.html`
 
@@ -102,6 +103,10 @@ After removing, do a search across the codebase for the removed path (`grep -rln
 `style.css` is one file. Open it, find the section banner comment for the area you want to change (e.g., `/* HERO */`, `/* SERVICE CARDS */`), edit, save. Re-preview.
 
 If you find yourself wanting to add page-specific styling, prefer a body-level class (e.g., `body class="page-resources"`) and scope rules to it — the resources page already uses this pattern. Inline `<style>` blocks are not used and shouldn't be introduced.
+
+Design tokens (color palette, spacing, radius, glass surfaces, the gradient wash, etc.) and component class names are documented on the [Design System](Design-System) wiki page. Consult it before introducing new values — the token names (`--sky`, `--peach`, `--ink-muted`, `--glass`, etc.) are the vocabulary of the stylesheet.
+
+For **substantial design changes** — new components, layout reworks, visual direction shifts — use the brainstorm → spec → plan → execute workflow documented in `docs/superpowers/` and on the [AI-Assisted Development](AI-Assisted-Development) wiki page. Specs live in `docs/superpowers/specs/` and plans in `docs/superpowers/plans/`.
 
 ## Editing JavaScript
 

@@ -2,7 +2,7 @@
 
 The site you see today is the product of roughly six months of evolution across multiple eras and two AI collaborators. This page is the integrated history.
 
-> **Update note (2026-05-28, revised four times).** This page was rewritten four times on the same day as Vijay surfaced progressively more primary-source material — first the early-December 2025 stand-in code, then the Dec 28, 2025 WordPress theme PHP templates, then the Liquid Glass theme's CSS itself (which clarified the design was **light-mode**, used **Apple system fonts (SF Pro)** effectively, and was at internal theme version **`1.3.0`** with text domain `ezzi-clarity-liquid-glass-staging-v4`), and finally — the most significant addition — the full **WordPress theme `Ezzi Clarity v3.0.0`** that was live on April 6, 2026. This v3.0.0 artifact closes most of what was previously approximate, because it sits squarely between the Dec 28, 2025 Liquid Glass v1.3.0 and the final v8.5.0 → static conversion, and reveals which design changes had happened by then vs. which came later.
+> **Update note (2026-05-28, revised four times; sixth revision 2026-06-11).** This page was rewritten four times on 2026-05-28 as Vijay surfaced progressively more primary-source material — the early-December 2025 stand-in code, the Dec 28, 2025 WordPress theme PHP templates, the Liquid Glass theme CSS (clarifying **light-mode**, **Apple system fonts (SF Pro)**, internal version **`1.3.0`**, text domain `ezzi-clarity-liquid-glass-staging-v4`), and the full **WordPress theme `Ezzi Clarity v3.0.0`** live on April 6, 2026 (closing most of the previously-≈approximate Jan–Apr 2026 gap). A fifth pass added the two-pillar restructure (2026-06-08). This sixth revision (2026-06-11) adds the Soft Modern redesign and a historically significant correction about the v8.5 era's actual on-screen appearance.
 
 ## Sources and certainty
 
@@ -317,6 +317,48 @@ Documented in full at [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclar
 
 ---
 
+## June 2026 — Two-pillar restructure and the Soft Modern redesign
+
+✅ Both changes are verified in git history.
+
+### 2026-06-08 — Two-pillar restructure (Consulting + Books, student-only focus)
+
+Branch `restructure/two-pillar-consulting-books`. The site grew from a single consulting pillar into two pillars under the same brand — no rebrand — unified by a "transition and belonging" theme.
+
+- **Services → Consulting rename.** `/en/services/ → /en/consulting/`, `/fr/services/ → /fr/conseil/`, `/ar/services/ → /ar/consulting/`, with 301 redirects in `_redirects`, updated `sitemap.xml`, canonicals, and every cross-language `lang-switch` link. French gained the new slug `conseil`; Books gained `livres`.
+- **B2B dropped entirely.** The Institutions and Employers service tiers were removed. Consulting is now **student-only**: academic and career transition coaching, communication workshops, study strategies. The home, Resources, and Contact pages were reframed to a student focus; the footer brand copy and meta descriptions were rewritten to drop the student–institution–employer trio.
+- **New Books pillar** (`/en/books/`, `/fr/livres/`, `/ar/books/`). A passion-first page led by the children's-book series — picture books and early readers about kids from immigrant families settling into a new country, drawn from Arva's 10+ years teaching that age group — plus an Educational Guides section (plain-language student guides). Honest "in development / coming soon" states; no placeholder covers.
+- **Home reframed** into "two chapters": *We advise* (student consulting) and *We write* (books), under the transition-and-belonging theme.
+- **About** updated to note Arva as a long-time educator and author, with a link to Books.
+- **Six pages per language** — home, about, consulting, books, resources, contact.
+- **Arabic** strings on the restructured pages await native-speaker review before active promotion (`docs/superpowers/specs/arabic-review-checklist.md`).
+
+### 2026-06-11 — Soft Modern redesign (visual refresh + layout rework)
+
+Branch `redesign/soft-modern`, PR #3, 19 commits. The visual direction was chosen through a structured visual-companion brainstorm — **Soft Modern** beat out Editorial Warmth and Crafted mockups; Fraunces italic serif accents were added as a signature detail on Latin pages (EN/FR). Copy, pages, and URLs are completely unchanged; this is a pure design-layer change applied across all 18 language pages, the gateway, and the 404.
+
+Key changes:
+- **Fonts.** Three families via valid top-of-file `@import`: Plus Jakarta Sans (workhorse), Fraunces (italic serif accents on EN/FR H1s and chapter labels), IBM Plex Sans Arabic (Arabic headings and buttons — previously missing, causing fallback to the Latin font).
+- **Design system additions.** 16px base size; glass surface tokens (`--glass`, `--glass-border`, `--shadow-glass-*`); gradient page wash (`--wash`); new radius steps.
+- **Floating frosted pill header.** Sticky header became a floating frosted pill with `backdrop-filter: blur(…)` and a `@supports` fallback.
+- **Glass cards, CTA panel, floating chip trust bar, hero blob, chip eyebrows, palette-tint overlays on imagery.**
+- **Home chapter pair (`.chapter-pair` / `.chapter-card`)** — "We advise / We write" as a side-by-side pair at wider viewports.
+- **About columns with founder placeholder frame** — gradient placeholder (`.founder-frame`); `arva-portrait.png` can be dropped in as an opt-in later.
+- **Consulting process redesigned** as a stepped vertical timeline.
+- **Scroll reveals** via IntersectionObserver, fully gated behind `prefers-reduced-motion`.
+- **RTL / Arabic improvements** including IBM Plex Sans Arabic on headings/buttons and `letter-spacing: 0` on Arabic text.
+- Subagent-driven execution with two-stage reviews; 20-page automated verification sweep (HTTP 200 on all pages, structural greps, CSS brace balance) — all green.
+
+### A historically significant discovery
+
+🟢 The static site had been carrying a `/* V8.5 REVAMP OVERRIDES */` CSS layer containing a navy/teal/coral palette — and, critically, a **mid-file `@import`** for Sora font. Browsers silently ignore `@import` declarations that appear after any non-`@import` CSS rule, which means **Sora never loaded**. More significantly, this override layer's palette tokens (navy/teal/coral) **overrode the Sky/Peach/Cream tokens** defined earlier in the same file.
+
+The implication: the live site from the static conversion until 2026-06-11 never actually displayed the documented Sky/Peach/Cream design. The v8.5 era's real on-screen appearance was the **navy/teal/coral override palette**. The Sky/Peach/Cream tokens were present in the CSS but overridden in cascade order. This corrects the earlier assumption (carried in the April-6-to-static section above) that the static conversion preserved the v8.5 Sky/Peach/Cream appearance.
+
+The override block was removed in commit `cad51e7` on the redesign branch; it is preserved in git history.
+
+---
+
 ## Rejected directions and out-of-scope items
 
 ### "Liquid Glass" visual treatment
@@ -341,7 +383,7 @@ The Dec 2025 stand-in had full dark mode support via `prefers-color-scheme`. The
 
 ---
 
-## Final stack (May 2026)
+## Final stack (June 2026)
 
 | Layer | Platform |
 |---|---|

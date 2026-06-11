@@ -12,7 +12,7 @@ The live site is at **[ezziclarity.ca](https://ezziclarity.ca)**.
 |---|---|
 | [About Ezzi Clarity](About-Ezzi-Clarity) | The educational consulting practice — audiences served, services offered, the founder, the disclaimer |
 | [Site Architecture](Site-Architecture) | The trilingual EN / FR / AR layout, RTL handling, relative-path depth, how the language gateway works |
-| [Design System](Design-System) | Plus Jakarta Sans typography, the Sky / Peach / Cream palette, design tokens, the component vocabulary |
+| [Design System](Design-System) | Soft Modern design system (2026-06-11): three-font stack, Sky / Peach / Cream palette + glass tokens, full component vocabulary |
 | [Editing Workflow](Editing-Workflow) | The triplicate-maintenance reality, how to add a page, how to add a language, the URL-slug convention |
 | [Deployment](Deployment) | Cloudflare Pages auto-deploy, custom domain setup, `_redirects` file, the apex/www split |
 | [Project History](Project-History) | WordPress-theme origin, conversion to static, the May 2026 cleanup |
@@ -22,9 +22,11 @@ The live site is at **[ezziclarity.ca](https://ezziclarity.ca)**.
 ## Quick orientation
 
 - **Tech stack:** plain static HTML + one CSS file (`style.css`, ~1650 lines, Plus Jakarta Sans). No build system, no framework, no JavaScript bundle. Each page is hand-written.
-- **Languages:** three fully-localized trees — English (`/en/`), French (`/fr/` with translated slugs), Arabic (`/ar/` with RTL layout). Five pages per language: home, about, services, resources, contact. A root `/index.html` is the language gateway.
+- **Languages:** three fully-localized trees — English (`/en/`), French (`/fr/` with translated slugs), Arabic (`/ar/` with RTL layout). Six pages per language: home, about, consulting, books, resources, contact. A root `/index.html` is the language gateway.
 - **Deploy target:** Cloudflare Pages. Push to `main` → auto-build → live within ~30 seconds.
 - **Live at:** [ezziclarity.ca](https://ezziclarity.ca) (and `www.ezziclarity.ca` as a second custom domain, mirroring the apex).
+
+The site received a full visual refresh on **2026-06-11** — the [Soft Modern redesign](Design-System): glass surfaces, gradient page wash, floating frosted-pill header, Fraunces serif accents, and an updated component vocabulary. Copy and page structure are unchanged.
 
 ## Where things live
 

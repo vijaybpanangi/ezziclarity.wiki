@@ -140,6 +140,27 @@ curl -sI https://ezziclarity.ca/services
 
 ---
 
+## 3. Arabic native-speaker review
+
+The 2026-06-08 two-pillar restructure added new copy across the Arabic pages — the Consulting rename, the new Books pillar, reframed home sections, and updated navigation. These strings were translated as part of the restructure but have **not yet been reviewed by a native Arabic speaker**.
+
+A checklist lives in the repo at [`docs/superpowers/specs/arabic-review-checklist.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/docs/superpowers/specs/arabic-review-checklist.md). The review covers: natural phrasing (not just literal translation), RTL layout and punctuation, appropriate register, and whether the "transition and belonging" emotional tone carries through in Arabic.
+
+No deploy blocker for static content, but worth completing before any active promotion of the AR pages.
+
+---
+
+## 4. Design follow-ups (post Soft Modern redesign, 2026-06-11)
+
+Deferred consciously during the Soft Modern redesign (spec: `docs/superpowers/specs/2026-06-11-soft-modern-redesign-design.md`). These are polish items, not functional gaps:
+
+- **Founder portrait opt-in.** The About pages' `.founder-frame` ships as a gradient placeholder. `assets/images/arva-portrait.png` already exists in the repo; dropping it in is a one-line edit per language (an `<img>` inside the frame — `.founder-frame img` styling is already in place). Waiting on Vijay's call.
+- **Books cover art slots.** The Books pages' "Coming soon / In development" cards are designed to take real cover images (`.service-card-img` + tint-overlay pattern) without redesign, once artwork exists.
+- **Resources reveal stagger.** The design spec mentioned a gentle stagger on the nine resources cards; reveals currently fire per section container. A small `transition-delay` ladder would close it. Cosmetic.
+- **Real-device visual pass.** The redesign was verified by automated sweep + desktop browser; a quick pass on a real phone/tablet (especially the AR pages) would be good diligence.
+
+---
+
 ## How items get added or moved off this roadmap
 
 When something new comes up that's not urgent — a known issue, a deferred polish, an idea for future — drop it into the canonical [`ROADMAP.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/ROADMAP.md) in the repo. When you finish an item, move its description from `ROADMAP.md` to a dated entry in [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CHANGELOG.md).

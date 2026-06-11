@@ -11,7 +11,7 @@ Plain static HTML, one global stylesheet, three parallel language trees. This pa
 ├── 404.html                   ← Static 404 page
 ├── _redirects                 ← Host-level path redirects (Netlify/Pages syntax)
 ├── sitemap.xml                ← Hand-maintained sitemap
-├── style.css                  ← Single global stylesheet (~1650 lines)
+├── style.css                  ← Single global stylesheet (~1734 lines)
 │
 ├── assets/
 │   └── images/                ← Shared image assets across all languages
@@ -19,26 +19,29 @@ Plain static HTML, one global stylesheet, three parallel language trees. This pa
 ├── en/                        ← English tree
 │   ├── index.html             ← Home
 │   ├── about/index.html
-│   ├── services/index.html
+│   ├── consulting/index.html
+│   ├── books/index.html
 │   ├── resources/index.html
 │   └── contact/index.html
 │
 ├── fr/                        ← French tree (translated URL slugs)
 │   ├── index.html             ← Accueil
 │   ├── a-propos/index.html
-│   ├── services/index.html
+│   ├── conseil/index.html
+│   ├── livres/index.html
 │   ├── ressources/index.html
 │   └── contact/index.html
 │
 └── ar/                        ← Arabic tree (RTL layout)
     ├── index.html             ← الرئيسية
     ├── about/index.html
-    ├── services/index.html
+    ├── consulting/index.html
+    ├── books/index.html
     ├── resources/index.html
     └── contact/index.html
 ```
 
-Five pages per language × three languages = **15 localized pages**, plus the gateway and 404 = **17 HTML files total**.
+Six pages per language × three languages = **18 localized pages**, plus the gateway and 404 = **20 HTML files total**.
 
 ## The language gateway
 
@@ -52,7 +55,7 @@ It deliberately doesn't try to auto-detect the visitor's language. Visitors choo
 
 ## The three trees
 
-Each language tree is structurally identical: a home page (`/<lang>/index.html`) plus four inner sections, each with its own `index.html`. Inner section URLs always end in `/`, never `.html`, because the directory's `index.html` is served at the bare path.
+Each language tree is structurally identical: a home page (`/<lang>/index.html`) plus five inner sections, each with its own `index.html`. Inner section URLs always end in `/`, never `.html`, because the directory's `index.html` is served at the bare path.
 
 ### URL slug differences
 
@@ -62,17 +65,35 @@ This is the **single most error-prone thing** about editing this site. The three
 |---|---|---|---|
 | Home | `/en/` | `/fr/` | `/ar/` |
 | About | `/en/about/` | `/fr/a-propos/` | `/ar/about/` |
-| Services | `/en/services/` | `/fr/services/` | `/ar/services/` |
+| Consulting | `/en/consulting/` | `/fr/conseil/` | `/ar/consulting/` |
+| Books | `/en/books/` | `/fr/livres/` | `/ar/books/` |
 | Resources | `/en/resources/` | `/fr/ressources/` | `/ar/resources/` |
 | Contact | `/en/contact/` | `/fr/contact/` | `/ar/contact/` |
 
 Notice:
 
 - **About** is `a-propos` only in French. Arabic keeps the English slug `about`.
+- **Consulting** is `conseil` only in French. Arabic keeps `consulting`.
+- **Books** is `livres` only in French. Arabic keeps `books`.
 - **Resources** is `ressources` only in French. Arabic keeps `resources`.
-- **Services** and **contact** happen to be identical across all three.
+- Only **contact** is identical across all three languages.
 
 When adding a cross-language link from any page, you must look up the destination slug, not assume it.
+
+### Old `services` paths — 301 redirects
+
+The Consulting pillar was formerly at `/en/services/`, `/fr/services/`, `/ar/services/`. Those paths now return **301 redirects** to the canonical Consulting URLs via rules in `_redirects`:
+
+```
+/en/services    /en/consulting/        301
+/fr/services    /fr/conseil/           301
+/ar/services    /ar/consulting/        301
+/en/services/*  /en/consulting/:splat  301
+/fr/services/*  /fr/conseil/:splat     301
+/ar/services/*  /ar/consulting/:splat  301
+```
+
+There is also a short-path rule: `/services → /en/consulting/ 301`. Any bookmarked or externally linked `/services` URL is transparently forwarded.
 
 ## Right-to-left (RTL) for Arabic
 
@@ -127,9 +148,12 @@ Other `aria-label` strings follow the same pattern (e.g. `aria-label="Main navig
 
 ## Mobile navigation
 
-Every page has a small inline `<script>` block at the end of `<body>` that toggles the `.mobile-nav` drawer on hamburger click and closes it on `Escape`. This script is **duplicated** on each page rather than externalized. When the behavior changes, change it everywhere.
+Every page has a small inline `<script>` block at the end of `<body>`. That block contains **two behaviors**, both duplicated across every page rather than externalized:
 
-The duplication is intentional: there's no build system, no JS bundler, no concept of a shared script include. Adding one would require a build pipeline this project doesn't have.
+1. **Mobile-nav drawer toggle** — hamburger click opens the `.mobile-nav` drawer; `Escape` closes it.
+2. **Scroll-reveal IntersectionObserver** — adds `.is-visible` to `.reveal` elements as they enter the viewport. The reveal is gated behind `prefers-reduced-motion`: users who prefer no motion get a static experience with no class toggling.
+
+Both are duplicated per page by convention (not extracted to a shared `script.js`). When either behavior changes, the change must propagate to every HTML file. The duplication is intentional: there's no build system, no JS bundler, no concept of a shared script include. Adding one would require a build pipeline this project doesn't have.
 
 ## The shared assets directory
 
@@ -145,8 +169,8 @@ The site does **not** currently have a newsletter signup. If you ever add one, t
 
 Two auxiliary files at the root:
 
-- **`sitemap.xml`** — hand-maintained. Lists all 16 canonical URLs. If you add or remove a page, update this file by hand.
-- **`_redirects`** — Cloudflare-Pages/Netlify syntax. Maps short paths (e.g., `/about`) to the canonical English version (`/en/about/`). 5 redirect rules currently. Useful when the practice shares a "go to /services" short link.
+- **`sitemap.xml`** — hand-maintained. Lists all 20 canonical URLs (18 language pages + gateway + 404-equivalent). If you add or remove a page, update this file by hand.
+- **`_redirects`** — Cloudflare-Pages/Netlify syntax. Maps short paths (e.g., `/about`) to the canonical English version (`/en/about/`), and provides 301 redirects from the old `/services` paths to the current `/consulting` paths. Useful when the practice shares a short link.
 
 Both are simple text files and easy to edit.
 
@@ -160,6 +184,6 @@ Both are simple text files and easy to edit.
 | `/sitemap.xml` | Search-engine sitemap, hand-edited |
 | `/_redirects` | Host-level path redirects |
 | `/<lang>/index.html` | Language home page — full nav, hero, trust bar, service overview, etc. |
-| `/<lang>/<section>/index.html` | Inner page (about, services, resources, contact) |
+| `/<lang>/<section>/index.html` | Inner page (about, consulting, books, resources, contact) |
 
 Every file is hand-written HTML. There is no template engine, no partials, no shared header file. Headers and footers are duplicated per page. When changing the nav or footer, change every page.

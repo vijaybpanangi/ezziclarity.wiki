@@ -54,12 +54,19 @@ At the repo root is a small `_redirects` file using Cloudflare-Pages / Netlify s
 ```
 /home /en/ 301
 /about /en/about/ 301
-/services /en/services/ 301
+/services /en/consulting/ 301
 /resources /en/resources/ 301
 /contact /en/contact/ 301
+
+/en/services    /en/consulting/        301
+/fr/services    /fr/conseil/           301
+/ar/services    /ar/consulting/        301
+/en/services/*  /en/consulting/:splat  301
+/fr/services/*  /fr/conseil/:splat     301
+/ar/services/*  /ar/consulting/:splat  301
 ```
 
-These map short URLs to the English versions (the default), useful when the practice shares a "go to /services" link. Format is `<from> <to> <status>` per line.
+The first block maps short URLs to the English versions (the default), useful when the practice shares a link like "go to /contact". The second block provides 301 redirects from the old per-language `/services` paths to the current `/consulting` and `/conseil` paths — in place since the 2026-06-08 two-pillar restructure. Format is `<from> <to> <status>` per line.
 
 To add a new rule, edit `_redirects`, commit, push. Cloudflare's build step picks up the file and applies the rules at the edge.
 
@@ -67,7 +74,7 @@ To test redirects, use `curl -I` against the URL:
 
 ```bash
 curl -I https://ezziclarity.ca/services
-# expect HTTP 301 with Location: /en/services/
+# expect HTTP 301 with Location: /en/consulting/
 ```
 
 ## Build settings
@@ -97,13 +104,14 @@ None of these contain secrets, so it's a tidiness concern, not a security one. T
 
 (The sibling `awonderfullife` repo uses Cloudflare Workers with Static Assets and a `.assetsignore` to hide internals from the public deploy. That mechanism doesn't exist on Pages.)
 
-## Per-commit preview URLs
+## Per-commit and branch preview URLs
 
-Every commit to `main` (and every commit to any branch, if branch deploys are enabled) gets its own preview URL of the form `https://<8-char-commit-hash>.ezziclarity.pages.dev`. These are useful for:
+Every commit to `main` gets its own preview URL of the form `https://<8-char-commit-hash>.ezziclarity.pages.dev`. In addition, **every branch automatically gets its own preview deployment** on Cloudflare Pages. The branch preview URL follows the pattern `https://<branch-name>.<pages-subdomain>.pages.dev` (with non-alphanumeric characters normalized). These are useful for:
 
 - Verifying a change before it propagates to the production custom domain.
 - Sharing a "preview of the next version" link without committing to a deploy.
 - Diff-checking against the previous version (open both preview URLs side by side).
+- PR sign-off — the redesign branch (`redesign/soft-modern`) was reviewed and approved against its branch preview URL before merging.
 
 Preview URLs persist for the lifetime of the Pages project (Cloudflare keeps the history).
 
