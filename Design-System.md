@@ -105,17 +105,21 @@ The palette has three families, each with multiple stops, plus a neutral ink sca
 
 Shadow tints use the ink color (not pure black) so they harmonize with the warm palette.
 
-### Glass surface tokens (Soft Modern additions)
+### Glass surface tokens
 
-The redesign introduced a glass-surface layer used on cards, buttons, and the header:
+The Soft Modern redesign introduced a glass-surface layer; the **Liquid Glass ramp-up (`v3.4.0`)** then turned it from faux-glass (opaque white panels, no blur) into genuine frosted material. Current values:
 
 | Token | Value | Use |
 |---|---|---|
-| `--glass` | `rgba(255,255,255,0.85)` | Standard glass card/button background |
-| `--glass-strong` | `rgba(255,255,255,0.92)` | Higher-opacity glass (e.g. header pill) |
+| `--glass` | `rgba(255,255,255,0.55)` | Standard glass card/button background (was `0.85` pre-`v3.4.0`) |
+| `--glass-strong` | `rgba(255,255,255,0.70)` | Higher-opacity glass (e.g. header pill; was `0.92`) |
 | `--glass-border` | `rgba(227,221,208,0.8)` | Semi-transparent border on glass surfaces |
+| `--glass-blur` | `blur(20px) saturate(1.6)` | The `backdrop-filter` recipe applied to every glass surface (added in `v3.4.0`) |
+| `--glass-highlight` | `inset 0 1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.16)` | Specular top edge + inner 1px light ring (added in `v3.4.0`) |
 | `--shadow-glass` | `0 14px 34px -18px rgba(58,100,120,0.30)` | Standard glass shadow |
 | `--shadow-glass-lg` | `0 24px 56px -24px rgba(58,100,120,0.35)` | Large glass shadow |
+
+See [Liquid Glass](#liquid-glass) below for the full treatment.
 
 ### Gradient page wash
 
@@ -233,6 +237,38 @@ The process / how-it-works block on the Consulting page is a stepped vertical ti
 ### Footer
 
 Hand-written per page (no shared partial) but follows a single visual pattern: muted background, copyright line, optional links.
+
+## Liquid Glass
+
+On Ezzi Clarity, Liquid Glass is **the system**, not an accent. Where the Soft Modern launch (`v3.0.0`) shipped mostly *faux* glass — 85%-opaque white panels with no blur — the **Liquid Glass ramp-up (`v3.4.0`)** turned every card and panel surface into genuine frosted glass site-wide, and the **maximal tier (`v3.5.0`)** extended it onto nav and buttons and added a hover light-sweep.
+
+### The material
+
+Every glass surface gets the same recipe: a translucent fill (`--glass` ≈ 55% white), a frosting `backdrop-filter` (`--glass-blur` = `blur(20px) saturate(1.6)`), a semi-transparent border (`--glass-border`), and a **specular highlight** (`--glass-highlight` — a bright top edge plus an inner 1px light ring) that reads as the edge of glass.
+
+Applied across the surface vocabulary in `style.css`:
+
+- `.card`, `.card--accent`, `.quote-card`, `.service-card`, `.contact-form`, `.timeline-item`, `.faq`, `.chapter-card`, `.about-col`, `.hero-card`, `.process-step` — all frost and refract.
+- **Floating pill header** (`header.site-header`) — the masthead is a floating frosted pill; its own blur was bumped to `blur(18px) saturate(1.5)` for cohesion with the cards.
+- **Glassy nav and buttons** (`v3.5.0`) — `.nav-link` hover/active states become frosted glass pills; `.btn-primary` / `.btn-secondary` gain a glass-lit finish (translucent/gradient surface + specular top sheen + soft inner glow), with contrast kept legible.
+
+### Colour pools for the frost to bend
+
+Frost needs something behind it to refract. The page background layers soft sky/peach **colour pools** (radial gradients over the `--wash` diagonal gradient, with `background-attachment: fixed`) so the glass surfaces have varied colour to pick up as you scroll rather than a flat field.
+
+### Hover light-sweep (motion-gated)
+
+`v3.5.0` added a soft diagonal **light-sweep** that animates across glass cards and buttons on hover, driven purely by `transform`/`opacity`. It is fully gated behind `@media (prefers-reduced-motion: no-preference)` — reduced-motion users get **no** sweep at all — and an `html[dir="rtl"]` mirror makes it travel the correct direction on Arabic pages. (This sits alongside the double-gated scroll-reveal motion documented in [Motion](#motion).)
+
+### Fallback
+
+Each glass selector pairs with an `@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))` rule that makes the surface near-opaque where `backdrop-filter` is unsupported, so panels stay legible without the blur rather than turning see-through.
+
+### The honest ceiling
+
+The treatment is *inspired by* Apple's Liquid Glass, not a reproduction of it. True Liquid Glass real-time edge-lensing — content optically bending through the glass rim — needs GPU shaders (or experimental SVG filter work) and isn't achievable in pure CSS. What's here emulates the material with frost + saturation + a specular highlight + colour pools behind it, which is the honest pure-CSS ceiling.
+
+> **Heritage note:** the WordPress-era "Liquid Glass" theme (Dec 2025, royal-blue palette, `backdrop-filter` on every surface, glass-meniscus highlights) is an earlier, separate lineage — see [Design history](#design-history) and the [Project History](Project-History) page. The current system shares the *idea* but is a fresh pure-CSS implementation on the Sky/Peach/Cream palette.
 
 ## Motion
 
