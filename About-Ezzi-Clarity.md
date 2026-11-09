@@ -1,76 +1,96 @@
+[Home](Home) › The practice › **About Ezzi Clarity**
+
 # About Ezzi Clarity
 
-> *"Clear paths. Confident decisions."*
+> [!NOTE]
+> **At a glance.** Ezzi Clarity Educational Consulting is a student-first practice based in Southern Ontario, founded by Arva Ezzi (MEd, OISE, University of Toronto). Since June 2026 it has two pillars under one theme of *transition and belonging*: **Consulting** for students finding their footing in Canadian academic life, and **Books** for children settling into a new country, plus plain-language student guides. The website introduces both, builds trust, and gives a clear way to book a first conversation.
 
-**Ezzi Clarity** is an educational consulting practice based in **Southern Ontario**, Canada. Since June 2026 the practice operates under **two pillars** — Consulting and Books — unified by a single theme: *transition and belonging*, helping people find their footing in a new place.
+```mermaid
+flowchart TB
+    T((Transition<br/>and belonging)):::ours
+    T --> C[Consulting<br/>student only]:::ours
+    T --> B[Books]:::ours
+    C --> C1[Academic and career<br/>transition coaching]:::ours
+    C --> C2[Professional<br/>communication]:::ours
+    C --> C3[Study strategy and<br/>learning skills]:::ours
+    B --> B1[Children's picture books<br/>three live on Amazon]:::ours
+    B --> B2[Plain-language<br/>student guides, in development]:::ours
+    S([Students, families,<br/>young readers]):::visitor --> T
 
-## The two pillars
+    classDef ours fill:#FDE7DC,stroke:#E8835A,color:#1e1c18
+    classDef visitor fill:#E5F4EA,stroke:#3F8F5A,color:#1e1c18
+```
 
-### Pillar 1 — Consulting (student-only)
+## Who the site is for
 
-The Consulting pillar works with **students** navigating Canadian academic systems — particularly transitions into and through Canadian post-secondary education. This is a student-only focus; institutional (B2B) and employer engagements were dropped in June 2026.
+- **Students**, domestic and international, who are starting or moving through Canadian post-secondary study and want practical, honest guidance. This is the only consulting audience: the institution and employer services were retired in the June 2026 restructure.
+- **Families and young readers** looking for picture books about children from immigrant families learning a new language, a new school and new friends.
+- **People arriving from a referral or a search** who need to tell quickly whether they are in the right place. The language gateway, the plain copy and the trust signals (credentials, languages, location) exist for them.
 
-Services include:
+## What the practice offers
 
-- **Academic and career transition coaching** — helping students navigate program selection, academic expectations, and early-career pathways.
-- **Communication workshops** — writing, presentation, and professional communication skills grounded in real academic and workplace contexts.
-- **Study strategies** — practical methods for managing the workload, pace, and expectations of Canadian post-secondary study.
+### Consulting
 
-Domestic and international students, all navigating the same essential challenge: building a clear path in an environment that wasn't designed with them in mind.
+The Consulting page names three areas of support, in the practice's own words:
 
-### Pillar 2 — Books
+| Area | In short |
+|---|---|
+| Academic and career transition coaching | Program choices, academic expectations and early career steps |
+| Professional communication | Writing, presenting and speaking in academic and workplace settings |
+| Study strategy and learning skills | Managing the workload, pace and expectations of Canadian study |
 
-The Books pillar is the creative arm of the practice. It has two lines:
+Work follows a four step process shown as a timeline: listen and understand context, clarify objectives and scope, design practical steps, then support implementation and reflection. Every engagement starts with a free intro call.
 
-- **Children's picture books and early readers** — stories about kids from immigrant families settling into a new country. Drawn from Arva's 10+ years of teaching that age group, these books hold the transition-and-belonging theme from the inside, from a child's point of view. First titles are in development.
-- **Plain-language student guides** — short, practical guides for the post-secondary student navigating systems that don't always explain themselves.
+### Books
 
-Both lines sit naturally beside the Consulting pillar: the same theme, different forms and audiences.
-
-## What ties them together
-
-The unifying thread across both pillars is **transition and belonging** — the experience of arriving somewhere new (a country, a school system, a career) and needing clear, honest guidance to find your footing. The Consulting pillar delivers that guidance directly to students; the Books pillar embeds it in stories and reference material.
+Three children's picture books (ages 4 to 8) are live on Amazon.ca as of v3.8.0: *The Blanket That Remembered*, *Mei and the First Lantern* and *Nova's First Skate*. A first student guide, *Arriving and adapting: the international student's guide*, is in development. The stories draw on Arva's more than ten years of teaching children from the early years through middle school. See [Books and Buy Links](Books-and-Buy-Links).
 
 ## The founder
 
-The practice is founded and led by **Arva Yusuf Ezzi**, who holds an **MEd from OISE (Ontario Institute for Studies in Education) at the University of Toronto** and has direct experience inside Canadian post-secondary environments (University of Toronto, York University). The 10+ years Arva spent teaching the elementary-age group that the children's books are written for is the credibility behind the Books pillar — these are not generic picture books, but stories shaped by classroom reality.
-
-Languages: English, Arabic, Hindi, Urdu, Gujarati.
+Arva Ezzi holds a Master of Education from OISE, University of Toronto, with a focus on student success and experiential learning, and has worked inside Canadian post-secondary institutions. The About page lists her languages as English, Hindi, Gujarati and Arabic, with working French. Visitors can reach her at `arva@ezziclarity.ca`; general questions go to `info@ezziclarity.ca`.
 
 ## The disclaimer
 
-A line that recurs across the site, intentionally, in every language:
+Every language carries the same boundary, on purpose:
 
 > **Academic and career focused only. No immigration or visa advice provided.**
 
-This isn't decoration — it's a compliance boundary. Canadian immigration and visa advice is regulated; only RCICs (Regulated Canadian Immigration Consultants) and certain lawyers may provide it. The disclaimer signals clearly that the practice does **not** cross that line, and that questions about study permits, work permits, and post-graduation work permits should go to qualified immigration counsel.
+In Canada, immigration and visa advice is regulated and may only be given by licensed immigration consultants and lawyers. The line tells visitors plainly that this practice stays on the academic and career side. Keep the wording the same in all three languages whenever you edit nearby copy.
 
-When editing copy on any page, the disclaimer wording should be preserved.
+## Voice
 
-## Tone
+The site speaks in a warm, plain, structured voice. The home page names its own principles: **clarity over complexity**, **grounded in real experience**, and **warm, professional, structured**. The About page adds three working principles: *we say what's true*, *we work with how things actually are*, and *we reduce complexity, not add it*. When you edit copy:
 
-The voice is intentionally:
+- Prefer concrete verbs and practical next steps over marketing superlatives.
+- Write for a student who is a little overwhelmed: reassuring, never alarmist.
+- Treat French and Arabic as first class, not as afterthoughts.
 
-- **Warm, professional, structured.** Not corporate-cold, not overly casual.
-- **Clarity over complexity.** Policies and program requirements translated into plain language and practical steps.
-- **Grounded in real experience.** Direct experience inside Canadian universities and classrooms is the credibility, not generic consulting language.
-- **Culturally aware.** The trilingual offering (English / French / Arabic) is part of the value proposition, not just a website feature.
+## What the site is, and is not
 
-When editing copy, preserve that tone. Resist the urge to add marketing superlatives ("world-class", "industry-leading"). Resist the urge to bury practical specifics under abstractions. Keep verbs concrete.
+| The site is | The site is not |
+|---|---|
+| The practice's front door, in three languages | A blog or content marketing engine |
+| A clear route to a first call (Titan booking link, phone, email) | A client portal or scheduling system of its own |
+| A small catalogue of the books, with links to buy | A shop: purchases happen on Amazon |
+| Static and easy to host | A CMS with editorial roles |
 
-## What the site does
+## Related pages
 
-The website is the practice's online front. Its job is to:
+- [Pages and Features](Pages-and-Features): what each page shows
+- [Books and Buy Links](Books-and-Buy-Links): the books pillar in detail
+- [Project History](Project-History): how the positioning changed from 2025 to now
+- [Decisions Log](Decisions-Log): why the practice went student only
 
-1. **Introduce the practice** to people arriving from a referral, a search, or a social link.
-2. **Explain the two pillars** (Consulting and Books) clearly enough that visitors know whether they're in the right place.
-3. **Provide a clear path to first contact** ("Book an Intro Call" → contact form / scheduling).
-4. **Offer trust signals** — credentials, geographic context, language coverage, the compliance disclaimer.
+**Last checked:** 2026-11-09, against `main` at `6c632f0` and the live site.
 
-It is deliberately *not*:
+<details>
+<summary>Sources</summary>
 
-- A blog or content marketing surface (yet).
-- A client portal or scheduling system (the "Book a Call" CTA hands off to a booking flow).
-- A multilingual content management system requiring editorial workflows.
+- `en/about/index.html`: founder background, languages, principles, contact addresses
+- `en/consulting/index.html`: the three service areas and four process steps
+- `en/index.html`: hero copy and "What working with us feels like" principles
+- `en/books/index.html`: titles, ages, status pills
+- `CHANGELOG.md` entries v2.0.0 (two-pillar restructure) and v3.8.0 (books live)
+- `docs/superpowers/specs/2026-06-08-website-two-pillar-restructure-design.md`
 
-The site is small, static, and built to be maintained by someone who edits HTML directly.
+</details>

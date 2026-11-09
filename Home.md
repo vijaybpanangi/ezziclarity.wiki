@@ -1,50 +1,83 @@
-# Ezzi Clarity — Project Wiki
+**Home**
 
-> *Clear paths. Confident decisions.*
+# Ezzi Clarity project wiki
 
-This Wiki is a long-form companion to the [main repo](https://github.com/vijaybpanangi/ezziclarity). The repo's `README.md`, `CLAUDE.md`, `CHANGELOG.md`, and `ROADMAP.md` are the canonical source of truth for anything operational; the Wiki is where the *reasoning*, *context*, and *narrative* live — material that would otherwise bloat the repo home or sit awkwardly inside Markdown files next to code.
+*Clear paths. Confident decisions.*
 
-The live site is at **[ezziclarity.ca](https://ezziclarity.ca)**.
+> [!NOTE]
+> **At a glance.** Ezzi Clarity is a small educational consulting practice in Southern Ontario with two pillars: student consulting and children's books. This wiki explains the public website at [ezziclarity.ca](https://ezziclarity.ca): what it says, how it is built (hand written HTML and one stylesheet, in English, French and Arabic), how it is deployed (Cloudflare Pages, straight from `main`), and how to change it safely. Current release: **v3.9.2** (2026-08-23).
 
-## What you'll find here
+![The language gateway at ezziclarity.ca](images/gateway.jpg)
 
-| Page | What it covers |
+*The front door: a small gateway where every visitor picks English, French or Arabic.*
+
+## How the whole thing fits together
+
+```mermaid
+flowchart LR
+    REPO["GitHub repo<br/>vijaybpanangi/ezziclarity"]:::ours -- push to main --> CF["Cloudflare Pages<br/>edge, DNS, redirects"]:::cloudflare
+    V(["Visitor or search engine"]):::visitor --> CF
+    CF --> G["Language gateway<br/>/index.html"]:::ours
+    G --> T["Three language trees<br/>/en/ /fr/ /ar/<br/>six pages each"]:::ours
+    T --> CSS["style.css and<br/>assets/images"]:::ours
+    T -. Buy on Amazon .-> AMZ["Amazon.ca"]:::thirdparty
+    T -. Book a call .-> TI["Titan booking page"]:::thirdparty
+
+    classDef ours fill:#FDE7DC,stroke:#E8835A,color:#1e1c18
+    classDef cloudflare fill:#E3F0F6,stroke:#5B8FA8,color:#1e1c18
+    classDef thirdparty fill:#EEE9F7,stroke:#7C6BB0,color:#1e1c18
+    classDef visitor fill:#E5F4EA,stroke:#3F8F5A,color:#1e1c18
+```
+
+Colours in every diagram on this wiki follow who owns the box: **peach** is ours (the repo and its pages), **blue** is Cloudflare, **violet** is another third party (Amazon, Titan, Google, iCloud), and **green** is a visitor or a search engine.
+
+## Find your way
+
+| If you want to... | Start here |
 |---|---|
-| [About Ezzi Clarity](About-Ezzi-Clarity) | The educational consulting practice — audiences served, services offered, the founder, the disclaimer |
-| [Site Architecture](Site-Architecture) | The trilingual EN / FR / AR layout, RTL handling, relative-path depth, how the language gateway works |
-| [Design System](Design-System) | Soft Modern design system (2026-06-11): three-font stack, Sky / Peach / Cream palette + glass tokens, full component vocabulary |
-| [Editing Workflow](Editing-Workflow) | The triplicate-maintenance reality, how to add a page, how to add a language, the URL-slug convention |
-| [Deployment](Deployment) | Cloudflare Pages auto-deploy, custom domain setup, `_redirects` file, the apex/www split |
-| [Project History](Project-History) | WordPress-theme origin, conversion to static, the May 2026 cleanup |
-| [Roadmap](Roadmap) | Email migration to iCloud+ Custom Email Domain, www → apex canonical redirect |
-| [AI-Assisted Development](AI-Assisted-Development) | How this project is maintained with Claude Code — the brainstorm → spec → plan → execute workflow, the documentation system, the memory layer |
+| Understand the practice and who the site is for | [About Ezzi Clarity](About-Ezzi-Clarity) |
+| See every page in every language | [Pages and Features](Pages-and-Features) |
+| Add or update a book and its Amazon link | [Books and Buy Links](Books-and-Buy-Links) |
+| Learn how the files are laid out | [Site Architecture](Site-Architecture) |
+| Work on French or Arabic, or right to left layout | [Languages and RTL](Languages-and-RTL) |
+| Check search and sharing metadata | [SEO](SEO) |
+| Change colours, fonts, glass or motion | [Design System](Design-System) |
+| Edit copy or add a page | [Editing Workflow](Editing-Workflow) |
+| Ship a change, roll one back, or touch DNS and email | [Deployment](Deployment) and [Runbooks](Runbooks) |
+| See what shipped and when | [Release History](Release-History) |
+| Know why things are the way they are | [Decisions Log](Decisions-Log) and [Project History](Project-History) |
+| See what is planned or currently broken | [Roadmap](Roadmap) and [Known Issues](Known-Issues) |
+| Look up a term | [Glossary](Glossary) |
+| Work with an AI coding assistant on this repo | [AI-Assisted Development](AI-Assisted-Development) |
+| Edit this wiki | [Wiki Maintenance](Wiki-Maintenance) |
 
-## Quick orientation
+## The five facts to remember
 
-- **Tech stack:** plain static HTML + one CSS file (`style.css`, ~1650 lines, Plus Jakarta Sans). No build system, no framework, no JavaScript bundle. Each page is hand-written.
-- **Languages:** three fully-localized trees — English (`/en/`), French (`/fr/` with translated slugs), Arabic (`/ar/` with RTL layout). Six pages per language: home, about, consulting, books, resources, contact. A root `/index.html` is the language gateway.
-- **Deploy target:** Cloudflare Pages. Push to `main` → auto-build → live within ~30 seconds.
-- **Live at:** [ezziclarity.ca](https://ezziclarity.ca) (and `www.ezziclarity.ca` as a second custom domain, mirroring the apex).
+1. **There is no build.** Every page is a hand written `index.html`; one `style.css` styles all of them. Preview with `python3 -m http.server 8000`.
+2. **Everything is in triplicate.** Each page exists in `/en/`, `/fr/` and `/ar/`, and copy changes usually touch all three. French uses its own URL slugs (`a-propos`, `conseil`, `livres`, `ressources`).
+3. **Merging to `main` is deploying.** Cloudflare Pages publishes the repo root within about thirty seconds. There is no test suite; checking is visual.
+4. **The disclaimer stays.** "Academic and career focused only. No immigration or visa advice provided." appears in every language on purpose. See [About Ezzi Clarity](About-Ezzi-Clarity#the-disclaimer).
+5. **This wiki lives in the repo.** Pages are written in `docs/wiki/`, reviewed in a pull request, and published here by the `wiki-sync` workflow. Edits made directly on the wiki tab are overwritten on the next sync. See [Wiki Maintenance](Wiki-Maintenance).
 
-The site received a full visual refresh on **2026-06-11** — the [Soft Modern redesign](Design-System): glass surfaces, gradient page wash, floating frosted-pill header, Fraunces serif accents, and an updated component vocabulary. Copy and page structure are unchanged.
+## Where the other documents live
 
-## Where things live
-
-| Looking for... | Open... |
+| Document | What it is for |
 |---|---|
-| What the site is, how to preview/deploy | [`README.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/README.md) |
-| Operating notes for Claude sessions | [`CLAUDE.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CLAUDE.md) |
-| Past — what has shipped, in chronological order | [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CHANGELOG.md) |
-| Future — planned work and deferred items | [`ROADMAP.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/ROADMAP.md) |
-| Design specs and implementation plans | [`docs/superpowers/`](https://github.com/vijaybpanangi/ezziclarity/tree/main/docs/superpowers) |
-| Context for why decisions were made | This Wiki |
+| [`README.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/README.md) | The repo front page and the release table |
+| [`CLAUDE.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CLAUDE.md) | Working notes for coding sessions: conventions and gotchas |
+| [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CHANGELOG.md) | Everything that has shipped, newest first |
+| [`ROADMAP.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/ROADMAP.md) | Everything that has not shipped yet |
+| [`docs/superpowers/`](https://github.com/vijaybpanangi/ezziclarity/tree/main/docs/superpowers) | Design specs and implementation plans |
+| [`docs/archive/`](https://github.com/vijaybpanangi/ezziclarity/tree/main/docs/archive) | The three earlier versions of the site, kept for history |
 
-## Reading order
+**Last checked:** 2026-11-09, against `main` at `6c632f0` (v3.9.2) and the live site.
 
-If you're new to the project, the gentle on-ramp is:
+<details>
+<summary>Sources</summary>
 
-1. [About Ezzi Clarity](About-Ezzi-Clarity) — what the practice does
-2. [Site Architecture](Site-Architecture) — how the site is organized
-3. [Editing Workflow](Editing-Workflow) — what you'll actually do day-to-day if you maintain it
+- Repository tree at `6c632f0`: `index.html`, `en/`, `fr/`, `ar/`, `style.css`, `_redirects`, `sitemap.xml`, `robots.txt`, `404.html`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md` (latest entry v3.9.2), `ROADMAP.md`
+- Live checks on 2026-11-09: `https://ezziclarity.ca/` returns 200; screenshot taken in headless Chromium
+- Git tags `v1.0.0` to `v3.9.2`
 
-Everything else is reference material you can dip into as needed.
+</details>

@@ -1,147 +1,97 @@
+[Home](Home) › Working on it › **Deployment**
+
 # Deployment
 
-The site is hosted on **Cloudflare Pages**, connected to the `vijaybpanangi/ezziclarity` GitHub repo. Pushes to `main` trigger an automatic build and rollout. There is no separate staging or preview environment in active use beyond Cloudflare's per-commit preview URLs.
+> [!NOTE]
+> **At a glance.** The site is hosted on **Cloudflare Pages**, connected to this GitHub repo. A push to `main` publishes the repo root to `ezziclarity.ca` and `www.ezziclarity.ca` in about thirty seconds; there is no build command. Every branch also gets a preview URL. DNS and the domain are on Cloudflare too. Email runs on **iCloud+ Custom Email Domain**, with **Titan** kept only for the booking page. The wiki is published separately by the `wiki-sync` GitHub Action.
 
-## The auto-deploy flow
+```mermaid
+flowchart LR
+    D[Editor]:::ours -- pull request --> GH[GitHub<br/>vijaybpanangi/ezziclarity]:::ours
+    GH -- merge to main --> CP[Cloudflare Pages<br/>no build, output /]:::cloudflare
+    GH -- any branch --> PV[Preview URL<br/>branch.pages.dev]:::cloudflare
+    CP --> EDGE[Cloudflare edge]:::cloudflare
+    EDGE --> APEX["apex domain"]:::cloudflare
+    EDGE --> WWW["www subdomain"]:::cloudflare
+    GH -- docs/wiki changes on main --> WS[wiki-sync<br/>GitHub Action]:::ours
+    WS --> WIKI[GitHub wiki]:::ours
+    DNS[Cloudflare DNS]:::cloudflare --> MX[iCloud+ mail<br/>info@ and arva@]:::thirdparty
+    DNS --> TI[Titan<br/>booking page]:::thirdparty
 
-1. You push commits to the `main` branch on GitHub.
-2. GitHub notifies Cloudflare Pages via the integration that's set up on the project.
-3. Cloudflare Pages spawns a build environment, clones the repo at the new commit, and runs the build.
-4. **Build step:** none. This project has no `package.json`, no build command. Cloudflare detects "no framework, no build" and skips straight to deploy.
-5. **Deploy step:** Cloudflare uploads any changed files to its global edge network. Already-uploaded files are deduplicated.
-6. The new version goes live at `ezziclarity.ca`, `www.ezziclarity.ca`, and the per-commit preview URL (`https://<commit-hash>.ezziclarity.pages.dev`).
-
-Typical end-to-end time: **~25–30 seconds** from `git push` to live.
-
-## Custom domains
-
-The Pages project has **two custom domains** configured, both pointing to the same deployment:
-
-| Domain | Purpose | Status |
-|---|---|---|
-| `ezziclarity.ca` | Apex / canonical | Active, SSL provisioned automatically |
-| `www.ezziclarity.ca` | www mirror | Active, serves identical content to apex |
-
-Both were added via Cloudflare dashboard → `ezziclarity` Pages project → Custom Domains → Set up a custom domain. Cloudflare auto-created the DNS records (a `CNAME` pointing to the Pages deployment endpoint, plus SSL certificate provisioning).
-
-### The `www` story
-
-Before 2026-05-28, `www.ezziclarity.ca` returned **HTTP 522** (Cloudflare reached the origin but the origin didn't respond). The root cause was a stale CNAME record from an earlier domain setup. Adding `www.ezziclarity.ca` as a second custom domain on the Pages project required deleting the conflicting CNAME first — Cloudflare's UI surfaced "Hostname already has externally managed DNS records (A, CNAME, etc). Delete them first" — and then accepting the dashboard's offer to auto-create the correct mapping. Story logged in [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CHANGELOG.md).
-
-### Canonical URL — deferred
-
-Right now both `ezziclarity.ca` and `www.ezziclarity.ca` serve identical content. There is **no canonical URL chosen** — no 301 redirect from one to the other. This is listed in the [Roadmap](Roadmap) as an item to add: a Cloudflare Redirect Rule mapping `www.*` to the apex, preserving path and query, status 301.
-
-Why it's deferred: both URLs work; the SEO concern (duplicate-content indexing) is minor for a small marketing site, and the fix is a 30-second dashboard task that can happen anytime.
-
-## DNS
-
-DNS for `ezziclarity.ca` is managed by Cloudflare. The current records (as of 2026-05-28):
-
-| Name | Type | Content | Purpose |
-|---|---|---|---|
-| `ezziclarity.ca` | TXT | `v=spf1 include:_spf.wpcloud.com ~all` | **Legacy** — leftover from WordPress.com hosting era. Listed in roadmap for cleanup. |
-| `_dmarc.ezziclarity.ca` | TXT | `v=DMARC1;p=none;` | **Legacy** — DMARC in monitor-only mode. To be tightened when email is migrated. |
-| `ezziclarity.ca` | CNAME | (managed by Cloudflare Pages) | Routes apex traffic to the Pages deployment. |
-| `www.ezziclarity.ca` | CNAME | (managed by Cloudflare Pages) | Routes www traffic to the Pages deployment. |
-
-The two TXT records are about **email**, not the website. They authorize WordPress.com mail servers to send mail as `@ezziclarity.ca` (the SPF) and declare a no-action DMARC policy. Since the site no longer runs on WordPress.com, these are misleading and should be replaced when email is migrated to iCloud+ Custom Email Domain — see the [Roadmap](Roadmap).
-
-## The `_redirects` file
-
-At the repo root is a small `_redirects` file using Cloudflare-Pages / Netlify syntax:
-
-```
-/home /en/ 301
-/about /en/about/ 301
-/services /en/consulting/ 301
-/resources /en/resources/ 301
-/contact /en/contact/ 301
-
-/en/services    /en/consulting/        301
-/fr/services    /fr/conseil/           301
-/ar/services    /ar/consulting/        301
-/en/services/*  /en/consulting/:splat  301
-/fr/services/*  /fr/conseil/:splat     301
-/ar/services/*  /ar/consulting/:splat  301
+    classDef ours fill:#FDE7DC,stroke:#E8835A,color:#1e1c18
+    classDef cloudflare fill:#E3F0F6,stroke:#5B8FA8,color:#1e1c18
+    classDef thirdparty fill:#EEE9F7,stroke:#7C6BB0,color:#1e1c18
 ```
 
-The first block maps short URLs to the English versions (the default), useful when the practice shares a link like "go to /contact". The second block provides 301 redirects from the old per-language `/services` paths to the current `/consulting` and `/conseil` paths — in place since the 2026-06-08 two-pillar restructure. Format is `<from> <to> <status>` per line.
+## Cloudflare Pages settings
 
-To add a new rule, edit `_redirects`, commit, push. Cloudflare's build step picks up the file and applies the rules at the edge.
+These live in the Cloudflare dashboard, not in the repo:
 
-To test redirects, use `curl -I` against the URL:
+| Setting | Value |
+|---|---|
+| Framework preset | None |
+| Build command | empty |
+| Build output directory | `/` (repo root) |
+| Production branch | `main` |
+| Custom domains | `ezziclarity.ca`, `www.ezziclarity.ca` |
+| Environment variables | none |
 
-```bash
-curl -I https://ezziclarity.ca/services
-# expect HTTP 301 with Location: /en/consulting/
-```
+There is no `wrangler` file and no GitHub deploy workflow; Cloudflare's own GitHub integration does the work. The only workflow in the repo is `wiki-sync`, which never touches the website.
 
-## Build settings
+## What a deploy looks like
 
-In Cloudflare Pages → `ezziclarity` project → Settings → Builds & deployments:
+1. A pull request is merged into `main`.
+2. Cloudflare clones the commit, finds nothing to build, and uploads changed files to its edge.
+3. Both custom domains serve the new version; `_redirects` rules apply at the edge.
+4. Check it visually: open the changed pages in all three languages. There are no automated tests.
+5. Tag the release and update `CHANGELOG.md` and the README table (see [Editing Workflow](Editing-Workflow#releasing)).
 
-- **Framework preset:** None
-- **Build command:** _(empty)_
-- **Build output directory:** `/` (the repo root)
-- **Root directory:** _(empty / repo root)_
-- **Environment variables:** None
+## Previews
 
-These are managed in the Cloudflare dashboard, not in a repo config file. If you ever need infrastructure-as-code parity (so a fresh re-creation of the Pages project would pick up the same settings automatically), the option is to add a `wrangler.toml` or similar — but it would require migrating from Pages to Workers with Static Assets (the same approach used on sibling project `awonderfullife`). That's a bigger move than warranted right now.
-
-## What gets served, what doesn't
-
-Cloudflare Pages serves **every file in the repo root** at the corresponding URL path. There is no `.assetsignore`-style exclusion for Pages (that's a Workers feature). So:
-
-- `/README.md` → publicly fetchable at `https://ezziclarity.ca/README.md`
-- `/CLAUDE.md` → publicly fetchable
-- `/CHANGELOG.md` → publicly fetchable
-- `/ROADMAP.md` → publicly fetchable
-- `/docs/superpowers/...` → publicly fetchable
-- `/wrangler.jsonc` (if it existed) → would be publicly fetchable
-
-None of these contain secrets, so it's a tidiness concern, not a security one. The accepted tradeoff: documentation is human-readable, accessible from anywhere, and if a search engine indexes it that's fine for a small marketing site.
-
-(The sibling `awonderfullife` repo uses Cloudflare Workers with Static Assets and a `.assetsignore` to hide internals from the public deploy. That mechanism doesn't exist on Pages.)
-
-## Per-commit and branch preview URLs
-
-Every commit to `main` gets its own preview URL of the form `https://<8-char-commit-hash>.ezziclarity.pages.dev`. In addition, **every branch automatically gets its own preview deployment** on Cloudflare Pages. The branch preview URL follows the pattern `https://<branch-name>.<pages-subdomain>.pages.dev` (with non-alphanumeric characters normalized). These are useful for:
-
-- Verifying a change before it propagates to the production custom domain.
-- Sharing a "preview of the next version" link without committing to a deploy.
-- Diff-checking against the previous version (open both preview URLs side by side).
-- PR sign-off — the redesign branch (`redesign/soft-modern`) was reviewed and approved against its branch preview URL before merging.
-
-Preview URLs persist for the lifetime of the Pages project (Cloudflare keeps the history).
+Every branch and commit gets its own `*.pages.dev` preview URL, shown in the Cloudflare dashboard and on the pull request. Use it to review a change on a real phone before merging. The Soft Modern redesign was signed off this way.
 
 ## Rolling back
 
-If a deploy goes wrong:
+- **Fastest:** Cloudflare dashboard, the `ezziclarity` Pages project, Deployments, choose the last good deployment, **Rollback**. It is instant.
+- **Cleanest:** `git revert <bad commit>` in a pull request and merge, so `main` matches what is live again.
 
-1. Cloudflare Pages → `ezziclarity` project → Deployments tab.
-2. Find the last good deployment.
-3. Click the menu next to it → **Rollback to this deployment**.
+Do both if needed: roll back first to stop the problem, then revert so the next deploy does not bring it back.
 
-The rollback is instant — Cloudflare doesn't have to rebuild; it just points the production domain back at the older deployment.
+## Domains and DNS
 
-Alternatively, you can rollback via git (`git revert <bad-commit>` and push). That's cleaner because it keeps git history consistent with what's deployed, but it requires another build cycle (~30 seconds).
+| Record | Purpose |
+|---|---|
+| Apex and `www` | Managed by Cloudflare Pages custom domains |
+| `MX` to `mx01` and `mx02.mail.icloud.com` | iCloud+ mailboxes `info@` and `arva@` |
+| `sig1._domainkey` CNAME | iCloud DKIM |
+| `titan1._domainkey` TXT | Titan DKIM, for the booking page's emails |
+| `apple-domain` TXT | iCloud domain verification; keep it permanently |
+| SPF TXT | `v=spf1 include:spf.titan.email include:icloud.com ~all` |
+| DMARC TXT | `v=DMARC1; p=none; rua=mailto:info@ezziclarity.ca; fo=1` (monitor only) |
+
+The WordPress.com era SPF include was removed in v3.2.0. Titan stays in SPF only while the Titan booking page is in use; when it is retired, remove both the Titan SPF include and the `titan1` DKIM record together. The DMARC policy is due to tighten from `none` to `quarantine` and then `reject` once reports look clean (see [Roadmap](Roadmap)).
+
+`www` currently serves a 200 rather than redirecting to the apex. Canonicals already name the apex, so this is polish; the redirect rule steps are in [Runbooks](Runbooks#add-the-www-to-apex-redirect).
 
 ## Monitoring
 
-There is no formal monitoring on the site. The Cloudflare dashboard surfaces basic metrics (request count, bandwidth, error rate) under Analytics. For a static marketing site of this scale, that's adequate.
+Cloudflare's dashboard shows requests, bandwidth and errors. There is no uptime alerting. If that is ever needed, Cloudflare Web Analytics or an external uptime checker are the light options.
 
-If you ever need more — uptime alerts, error rate alerts, real-user monitoring — Cloudflare Web Analytics is the easy add (free, no JavaScript snippet beyond their standard one). UptimeRobot or BetterStack would be the external-monitoring options.
+## Related pages
 
-## Local preview
+- [Runbooks](Runbooks): step by step jobs
+- [Site Architecture](Site-Architecture): what gets served
+- [Wiki Maintenance](Wiki-Maintenance): how the wiki is published
 
-Before pushing, preview locally:
+**Last checked:** 2026-11-09. Live status codes checked with `curl`; DNS values from `ROADMAP.md` and `CHANGELOG.md` v3.2.0 (not re-queried).
 
-```bash
-cd /path/to/ezziclarity
-python3 -m http.server 8000
-```
+<details>
+<summary>Sources</summary>
 
-Then open <http://localhost:8000/>. Click through every language, every section, hit the gateway, switch between languages, test the mobile nav (resize the browser narrow), test the language switcher on RTL pages.
+- `CLAUDE.md`, "Build, run, deploy"
+- `ROADMAP.md`, "Email setup for the domain" and "www to apex canonical redirect"
+- `CHANGELOG.md` v3.2.0 (SPF and DMARC) and v1.0.0 (www custom domain)
+- Live: `https://ezziclarity.ca/` and `https://www.ezziclarity.ca/` both 200, served by `cloudflare`
+- `.github/workflows/wiki-sync.yml`
 
-This catches most issues before they hit production. The deploy is fast enough that you *can* push and verify on the live URL, but local preview is faster (no 30-second wait) and doesn't pollute the deploy history with "fix typo" commits.
+</details>
